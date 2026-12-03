@@ -22,7 +22,7 @@ jobs:
       - name: Stage published pages and assets
         run: |
           mkdir -p public
-          cp index.html study-sphere.html style.css theme.js public/
+          cp *.html public/
           cp -R assets public/assets
       - uses: actions/upload-pages-artifact@v3
         with:
