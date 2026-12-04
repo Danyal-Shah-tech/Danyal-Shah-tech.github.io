@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,31 +9,42 @@
 <meta property="og:description" content="Research assistance on LLM-based spam classification with LIME, and the research question it led to: reliable NLP for code-mixed Urdu–English.">
 <meta property="og:image" content="https://danyal-shah-tech.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232DD4BF'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='%230B1220'%3EDS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070B18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232DD4BF'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='%2304131A'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><span>DS</span>Danyal Shah</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="index.html#projects">Work</a></li><li><a href="index.html#education">Research</a></li>
-    <li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li>
-  </ul></nav>
-  <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-</div></header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>DS</b>Danyal Shah</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn small primary hire" href="index.html#contact">Hire me</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 <main id="main"><div class="wrap">
-<div class="cs-hero"><a class="back" href="index.html#projects">Back to all work</a><p class="label" style="color:var(--teal);font-weight:700;margin:22px 0 0">Research assistance · COMSATS University Islamabad, Wah Campus · 2025</p><h1>Explanation stability in LLM spam detection</h1><p>I helped build LLM-based spam classifiers and tested whether their explanations held up when a message was paraphrased. They often didn't, and that finding became my master's research question.</p><div class="facts"><div><span>Role</span><b>Research Assistant</b></div><div><span>Supervisor</span><b>Dr. Ammara Zamir</b></div><div><span>Methods</span><b>LLM classifiers, LIME</b></div><div><span>Status</span><b>Unpublished study</b></div></div></div><div class="cs-body"><ul class="cs-toc" aria-label="On this page"><li><a href="#context">Context</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#finding">What I found</a></li><li><a href="#next">The question I want to study</a></li><li><a href="#honesty">A note on status</a></li></ul><div class="cs-content"><section id="context"><h2>Context</h2><p>Spam filters decide what people see. When a filter is explainable, a user or an auditor can ask <i>why</i> a message was flagged. Word-level explanation methods such as LIME answer that by highlighting the words that most influenced a prediction.</p><p>I assisted Dr. Ammara Zamir, then a Lecturer at COMSATS Wah, with research on email spam classification using large language models and explainable AI.</p></section><section id="what-i-did"><h2>What I did</h2><ul><li>Built spam classifiers on large language models and prepared the data and experiment code.</li><li>Developed a LIME harness to explain individual predictions at the word level.</li><li>Designed a stability test: paraphrase a message, keep its meaning, and compare which words LIME highlights before and after.</li></ul><div class="flow"><span>Original message</span><i>→</i><span>Paraphrase</span><i>→</i><span>Classifier</span><i>→</i><span>LIME on both</span><i>→</i><span>Compare highlights</span></div></section><section id="finding"><h2>What I found</h2><p>The predicted label often stayed the same, but the highlighted words changed. In other words, the model gave the same answer with a different stated reason.</p><div class="callout"><p>If a paraphrase in one language is enough to change an explanation, what happens when a Pakistani user switches between Urdu and English, or writes Urdu in Roman script?</p></div></section><section id="next"><h2>The question I want to study</h2><p>For a research master's, I want to measure how reliable NLP models are, in both their predictions and their explanations, on code-mixed Urdu–English text.</p><ol><li><b>Build matched sets</b> of messages in English, Roman Urdu and code-mixed form, reviewed by bilingual speakers for equivalent meaning and natural phrasing.</li><li><b>Measure two gaps</b>: how often predictions flip across versions, and how often explanations stop pointing at equivalent phrases.</li><li><b>Separate method noise</b> by repeating LIME on identical inputs.</li><li><b>Test one fix</b>, such as Roman Urdu spelling normalisation, and report both improvements and regressions.</li></ol></section><section id="honesty"><h2>A note on status</h2><p>This was research assistance. The study has not been published and I am not listed as an author. The master's work above is a proposal, not completed research.</p></section></div></div>
-  <div class="tile" style="margin:0 0 80px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-    <div><h2 style="margin:0 0 4px;font-size:1.3rem">See how I debug production systems</h2><p style="margin:0;color:var(--muted)">The same evidence-first habit, applied to a CAD platform.</p></div>
-    <div class="actions"><a class="btn primary" href="data-loss.html">Next case study</a><a class="btn" href="index.html#contact">Get in touch</a></div>
+<div class="cs-hero reveal" id="top"><a class="back" href="index.html#projects">← Back to all projects</a><p class="kicker">Research assistance · COMSATS University Islamabad, Wah Campus · 2025</p><h1>Explanation stability in LLM spam detection</h1><p class="lede">I helped build LLM-based spam classifiers and tested whether their explanations held up when a message was paraphrased. They often didn't, and that finding became my master's research question.</p><div class="cs-facts"><div class="card"><span>Role</span><b>Research Assistant</b></div><div class="card"><span>Supervisor</span><b>Dr. Ammara Zamir</b></div><div class="card"><span>Methods</span><b>LLM classifiers, LIME</b></div><div class="card"><span>Status</span><b>Unpublished study</b></div></div></div><div class="cs-body"><nav class="cs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#context">Context</a></li><li><a href="#what-i-did">What I did</a></li><li><a href="#finding">What I found</a></li><li><a href="#next">The question I want to study</a></li><li><a href="#honesty">A note on status</a></li></ul></nav><div class="cs-content"><section id="context" class="reveal"><h2>Context</h2><p>Spam filters decide what people see. When a filter is explainable, a user or an auditor can ask <i>why</i> a message was flagged. Word-level explanation methods such as LIME answer that by highlighting the words that most influenced a prediction.</p><p>I assisted Dr. Ammara Zamir, then a Lecturer at COMSATS Wah, with research on email spam classification using large language models and explainable AI.</p></section><section id="what-i-did" class="reveal"><h2>What I did</h2><ul><li>Built spam classifiers on large language models and prepared the data and experiment code.</li><li>Developed a LIME harness to explain individual predictions at the word level.</li><li>Designed a stability test: paraphrase a message, keep its meaning, and compare which words LIME highlights before and after.</li></ul><div class="flow"><span>Original message</span><i>→</i><span>Paraphrase</span><i>→</i><span>Classifier</span><i>→</i><span>LIME on both</span><i>→</i><span>Compare highlights</span></div></section><section id="finding" class="reveal"><h2>What I found</h2><p>The predicted label often stayed the same, but the highlighted words changed. In other words, the model gave the same answer with a different stated reason.</p><div class="callout"><p>If a paraphrase in one language is enough to change an explanation, what happens when a Pakistani user switches between Urdu and English, or writes Urdu in Roman script?</p></div></section><section id="next" class="reveal"><h2>The question I want to study</h2><p>For a research master's, I want to measure how reliable NLP models are, in both their predictions and their explanations, on code-mixed Urdu–English text.</p><ol><li><b>Build matched sets</b> of messages in English, Roman Urdu and code-mixed form, reviewed by bilingual speakers for equivalent meaning and natural phrasing.</li><li><b>Measure two gaps</b>: how often predictions flip across versions, and how often explanations stop pointing at equivalent phrases.</li><li><b>Separate method noise</b> by repeating LIME on identical inputs.</li><li><b>Test one fix</b>, such as Roman Urdu spelling normalisation, and report both improvements and regressions.</li></ol></section><section id="honesty" class="reveal"><h2>A note on status</h2><p>This was research assistance. The study has not been published and I am not listed as an author. The master's work above is a proposal, not completed research.</p></section></div></div>
+  <div class="card cs-next reveal">
+    <div><p class="kicker" style="margin-bottom:6px">Next</p><h2>See how I debug production systems</h2><p>The same evidence-first habit, applied to a CAD platform.</p></div>
+    <div class="cta"><a class="btn primary" href="data-loss.html">Next case study</a><a class="btn" href="index.html#contact">Get in touch</a></div>
   </div>
 </div></main>
-<footer><div class="wrap"><span>© <span data-year>2026</span> Danyal Shah · Islamabad, Pakistan</span><a href="index.html">Back to home</a></div></footer>
-<script src="assets/main.js"></script>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Danyal Shah · Islamabad, Pakistan</span><span><a href="index.html">Home</a> · <a href="index.html#projects">All projects</a> · <a href="https://github.com/Danyal-Shah-tech">GitHub</a></span></div></footer>
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lb-close" type="button" aria-label="Close">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></div>
+<script src="assets/site.js"></script>
 </body></html>

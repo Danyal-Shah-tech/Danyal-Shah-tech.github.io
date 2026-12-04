@@ -164,6 +164,32 @@
   lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
 
+  // Case studies: zoomable gallery images and active table-of-contents link
+  $$(".cs-content .gallery figure").forEach(fig => {
+    const img = $("img", fig);
+    fig.tabIndex = 0;
+    fig.setAttribute("role", "button");
+    fig.setAttribute("aria-label", "Enlarge: " + img.alt);
+    const open = () => {
+      lastFocus = fig;
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbCap.textContent = ($("figcaption", fig) || {}).textContent || img.alt;
+      lb.classList.add("open"); $(".lb-close").focus(); document.body.style.overflow = "hidden";
+    };
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  const tocLinks = $$(".cs-toc a");
+  if (tocLinks.length) {
+    const secs = tocLinks.map(a => $(a.getAttribute("href")));
+    const mark = () => {
+      let cur = secs[0];
+      secs.forEach(s => { if (s && s.getBoundingClientRect().top < innerHeight * 0.3) cur = s; });
+      tocLinks.forEach((a, i) => a.classList.toggle("active", secs[i] === cur));
+    };
+    addEventListener("scroll", mark, { passive: true }); mark();
+  }
+
   // Experience: expand extra bullets
   $$(".more-btn").forEach(btn => btn.addEventListener("click", () => {
     const list = $("#" + btn.getAttribute("aria-controls"));
@@ -173,23 +199,30 @@
     btn.textContent = open ? "Show less" : "Show more";
   }));
 
-  // Contact form: Formspree when configured, email draft otherwise
+  // Contact form: sends through FormSubmit; falls back to an email draft if it fails
   const form = $("#contact-form");
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
-    const out = $("#form-msg"), d = new FormData(form);
-    if (form.action.includes("YOUR_FORM_ID")) {
-      const body = encodeURIComponent(`${d.get("message")}\n\n${d.get("name")} (${d.get("email")})${d.get("company") ? "\n" + d.get("company") : ""}`);
-      location.href = `mailto:danialshah989@gmail.com?subject=${encodeURIComponent(d.get("topic") + " — from " + d.get("name"))}&body=${body}`;
-      out.textContent = "Your email app should open with the message ready to send.";
-      return;
-    }
-    out.textContent = "Sending…";
+    const out = $("#form-msg"), d = new FormData(form), btn = $("button[type=submit]", form);
+    if (d.get("_honey")) return;
+    const payload = {
+      name: d.get("name"), email: d.get("email"), company: d.get("company") || "-",
+      topic: d.get("topic"), message: d.get("message"),
+      _subject: `Portfolio: ${d.get("topic")} from ${d.get("name")}`, _template: "table", _replyto: d.get("email")
+    };
+    out.textContent = "Sending…"; btn.disabled = true;
     try {
-      const r = await fetch(form.action, { method: "POST", body: d, headers: { Accept: "application/json" } });
-      if (r.ok) { form.reset(); out.textContent = "Message sent. I'll reply by email within a day or two."; }
-      else out.textContent = "The message didn't send. Email me at danialshah989@gmail.com instead.";
-    } catch { out.textContent = "The message didn't send. Check your connection or email danialshah989@gmail.com."; }
+      const r = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && String(j.success) !== "false") { form.reset(); out.textContent = "Message sent. I'll reply by email within a day or two."; }
+      else throw new Error(j.message || "send failed");
+    } catch {
+      const body = encodeURIComponent(`${payload.message}\n\n${payload.name} (${payload.email})`);
+      out.innerHTML = "";
+      out.append("The message didn't send. ");
+      const a = document.createElement("a"); a.href = `mailto:danialshah989@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${body}`; a.textContent = "Email me directly instead.";
+      out.append(a);
+    } finally { btn.disabled = false; }
   });
 
   $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
