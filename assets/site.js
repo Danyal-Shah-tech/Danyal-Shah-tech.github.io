@@ -87,7 +87,12 @@
       box.style.background = box.dataset.color || "#0E1730";
       box.innerHTML = `<span class="mono">${box.dataset.initials}</span>`;
     };
-    if (img.complete && !img.naturalWidth) fail(); else img.addEventListener("error", fail);
+    const onErr = () => {
+      if (img.dataset.alt && !img.dataset.tried) { img.dataset.tried = "1"; img.src = img.dataset.alt; return; }
+      fail();
+    };
+    img.addEventListener("error", onErr);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) onErr();
   });
   const photo = $(".portrait .photo img");
   if (photo) photo.addEventListener("error", () => { photo.parentElement.textContent = "DS"; });
