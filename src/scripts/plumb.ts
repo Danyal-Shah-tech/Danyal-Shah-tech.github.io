@@ -69,6 +69,7 @@ export function plumb(works: HTMLElement) {
 
   const place = () => {
     measure();
+    if (!k) return; // the window has no size yet, or not any more
     if (moves[0]) travelled += ((Number(moves[0].currentTime) - zero) / 1000) * SPEED;
     moves.forEach((move) => move.cancel());
     const way = route(run);
