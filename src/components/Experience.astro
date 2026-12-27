@@ -1,0 +1,37 @@
+---
+import { jobs } from '../data/site';
+---
+
+<section class="in sec" id="experience">
+  <h2 class="held">Where I’ve worked</h2>
+  <ol class="jobs">
+    {jobs.map(({ title, place, logo, when, what, more, stack }) => (
+      <li class="job joint">
+        {logo ? (
+          <img src={logo.src} width="64" height="64" alt="" loading="lazy" />
+        ) : (
+          <span class="no-logo" aria-hidden="true">
+            AT
+          </span>
+        )}
+        <div>
+          <h3>{title}</h3>
+          <p class="place">{place}</p>
+          <p>{what}</p>
+          {more.length > 0 && (
+            <details>
+              <summary>What I did there</summary>
+              <ul>
+                {more.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+              {stack && <p class="stack">{stack}</p>}
+            </details>
+          )}
+        </div>
+        <p class="when">{when}</p>
+      </li>
+    ))}
+  </ol>
+</section>

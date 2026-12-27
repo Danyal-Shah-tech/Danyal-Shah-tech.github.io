@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import home from '../assets/projects/mohar-home.webp';
+import Case from '../layouts/Case.astro';
+
+const back = [
+  { group: 'Regulars', share: 71, people: '4,611' },
+  { group: 'Drifting away', share: 59, people: '569' },
+  { group: 'Now and then', share: 34, people: '5,322' },
+  { group: 'New', share: 33, people: '1,182' },
+  { group: 'Gone', share: 23, people: '4,103' },
+];
+---
+
+<Case
+  title="Mohar, how it decides | Danyal Shah"
+  description="Mohar makes a stamp card for every customer of a shop and shows whose visits have stopped. How its rules work, and how I tested them on a real shop."
+  heading="Mohar"
+  lead="Mohar is Urdu for a stamp. Give it a shop’s order file and it makes a loyalty card for every customer, with a red ring for each visit that should have happened by now."
+  facts={[
+    ['What', 'A live web app, 2026'],
+    ['For', 'Small shops that keep orders in a file'],
+    ['Tools', 'Next.js, TypeScript, Python, FastAPI, Postgres'],
+    ['Speed', '100,000 orders in about a second'],
+  ]}
+  next={{ href: '/greek-or-english.html', name: 'Greek or English?' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://mohar-cards.vercel.app">
+      Open the live app
+    </a>
+    <a class="btn alt" href="https://github.com/Danyal-Shah-tech/mohar">
+      Read the code
+    </a>
+  </div>
+  <Image
+    slot="wide"
+    class="wide"
+    src={home}
+    alt="Mohar’s home page with a stamp card for a customer who has missed four visits"
+    widths={[600, 1000, 1600]}
+    sizes="(width < 1180px) 100vw, 1144px"
+  />
+  <h2>The question</h2>
+  <p>
+    Shops lose customers quietly. Nobody says goodbye, they just stop coming. The shop has the orders that show it, usually in a Shopify
+    export or an Excel sheet, and no easy way to see it there.
+  </p>
+  <h2>How it decides</h2>
+  <p>
+    Mohar judges people by their own rhythm. Three quiet weeks mean a lot for someone who comes every five days, and nothing for someone who
+    comes once a month. The usual gap is the median number of days between visits, so one long holiday doesn’t change it.
+  </p>
+  <dl class="rules">
+    <dt>Regulars</dt>
+    <dd>Three visits or more, and quiet for no longer than twice their usual gap</dd>
+    <dt>Drifting away</dt>
+    <dd>Used to come steadily, now quiet for more than twice their usual gap</dd>
+    <dt>New</dt>
+    <dd>First order in the last 30 days</dd>
+    <dt>Now and then</dt>
+    <dd>One or two visits, the latest within four months</dd>
+    <dt>Gone</dt>
+    <dd>Quiet for five usual gaps, or about half a year</dd>
+  </dl>
+  <h2>Does it mean anything?</h2>
+  <p>
+    I ran the rules on a real UK gift shop with 4,372 customers, from the public
+    <a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail dataset</a>. I pretended it was the first of June, July,
+    August, September and October 2011, then looked at who ordered again within 60 days.
+  </p>
+  <figure class="bars">
+    <figcaption>Came back within 60 days</figcaption>
+    {back.map(({ group, share, people }) => (
+      <p title={`${people} customers checked`}>
+        <span>{group}</span>
+        <i style={`--share:${share}%`} />
+        <b>{share}%</b>
+      </p>
+    ))}
+  </figure>
+  <p>
+    Drifting customers come back less often than regulars and far more often than the ones who are gone. That makes them the ones worth a
+    message today.
+  </p>
+  <h2>What a short file can’t tell</h2>
+  <p>
+    A file doesn’t know who was already a customer before it begins, so in its first months everyone looks new. I measured how far off that
+    is by cutting the same shop’s file short. With one earlier month to go by, returning customers’ share of sales came out 27 points too
+    low. With five months, 5 points. So Mohar says “at least” when a file is short.
+  </p>
+  <h2>Real files</h2>
+  <p>
+    Most of the work went into reading what people really have: amounts like <code>Rs. 1,20,000/-</code>, dates like <code>03/04/2026</code>{' '}
+    that could mean March or April, one order spread over several lines, refunds, two customers called Ali Khan, and one customer spelled
+    three ways. Each of those has a test. Whatever gets left out is counted and shown.
+  </p>
+  <h2>Your data</h2>
+  <p>
+    An order file is read in memory and never stored. You can use the app without an account. An account only saves results, and deleting it
+    deletes them.
+  </p>
+</Case>

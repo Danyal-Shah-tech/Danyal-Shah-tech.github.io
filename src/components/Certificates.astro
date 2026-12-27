@@ -1,0 +1,74 @@
+---
+import { certificates } from '../data/site';
+---
+
+<section class="in sec" id="certificates">
+  <h2 class="held">Certificates</h2>
+  <ul class="certs">
+    {certificates.map(({ slug, title, by, when }) => (
+      <li>
+        <a href={`/assets/certs/${slug}.webp`} data-by={[by, when].filter(Boolean).join(', ')}>
+          <img src={`/assets/certs/${slug}-th.webp`} alt="" loading="lazy" width="320" height="247" />
+          <b>{title}</b>
+          <span>{by}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <figure>
+    <img src="data:," alt="" />
+    <figcaption>
+      <span>
+        <b id="viewer-title"></b>
+        <span class="by"></span>
+      </span>
+      <button class="btn small alt" type="button" data-step="-1">
+        Previous
+      </button>
+      <button class="btn small alt" type="button" data-step="1">
+        Next
+      </button>
+      <button class="btn small" type="button" data-close>
+        Close
+      </button>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.certs a')];
+  const picture = viewer.querySelector('img')!;
+  let now = 0;
+  const show = (i: number) => {
+    now = (i + links.length) % links.length;
+    const link = links[now]!;
+    const title = link.querySelector('b')!.textContent!;
+    picture.src = link.href;
+    picture.alt = `${title} certificate`;
+    viewer.querySelector('#viewer-title')!.textContent = title;
+    viewer.querySelector('.by')!.textContent = link.dataset.by!;
+  };
+  links.forEach((link, i) =>
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(i);
+      viewer.showModal();
+    }),
+  );
+  viewer.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target === viewer || target.closest('[data-close]')) viewer.close();
+    const step = target.closest<HTMLElement>('[data-step]');
+    if (step) show(now + Number(step.dataset.step));
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') show(now + 1);
+    if (event.key === 'ArrowLeft') show(now - 1);
+  });
+  viewer.addEventListener('close', () => links[now]!.focus());
+</script>

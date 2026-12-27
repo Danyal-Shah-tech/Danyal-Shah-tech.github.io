@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import vanish from '../assets/pipes/vanish.webp';
+import mohar from '../assets/projects/mohar-card.webp';
+import quiz from '../assets/projects/quiz.webp';
+import summary from '../assets/projects/summary-setup.webp';
+import upload from '../assets/projects/upload.webp';
+import { me, smaller } from '../data/site';
+import GreekDemo from './GreekDemo.astro';
+---
+
+<section class="in sec" id="work">
+  <h2 class="held">Open one and try it</h2>
+
+  <div class="plug">
+    <article class="plate big">
+      <a class="pic mohar" href="https://mohar-cards.vercel.app" tabindex="-1" aria-hidden="true">
+        <Image src={mohar} alt="" widths={[420, 600, 785]} sizes="(width < 760px) 100vw, 600px" loading="lazy" />
+      </a>
+      <div class="txt">
+        <h3>Mohar</h3>
+        <p>
+          A shop uploads its orders and gets a stamp card for every customer. Red rings are visits that should have happened by now, with a
+          message ready to send in English or Roman Urdu.
+        </p>
+        <p>
+          <b>Reads 100,000 orders in about a second.</b> I checked its rules against a real shop’s year of sales.
+        </p>
+        <p class="stack">Next.js, TypeScript, Python, FastAPI, Postgres</p>
+        <div class="acts">
+          <a class="btn small" href="https://mohar-cards.vercel.app">
+            Open the live app
+          </a>
+          <a class="btn small alt" href="/mohar.html">
+            How it decides
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug pair">
+    <article class="plate">
+      <div class="pic">
+        <Image src={vanish} alt="" widths={[600, 900, 1716]} sizes="(width < 760px) 180vw, 960px" loading="lazy" />
+      </div>
+      <div class="txt">
+        <h3>The pipes that vanished</h3>
+        <p>
+          Engineers saved their work, and pipes were gone when they reloaded. My first diagnosis was wrong. The server logs showed me the
+          real cause.
+        </p>
+        <p class="stack">Zixel: C++, Protocol Buffers, TypeScript, Vue&nbsp;3</p>
+        <div class="acts">
+          <a class="btn small" href="/data-loss.html">
+            Read how I found it
+          </a>
+        </div>
+      </div>
+    </article>
+    <article class="plate">
+      <div class="pic phones">
+        <Image src={upload} alt="" width={380} loading="lazy" />
+        <Image src={quiz} alt="" width={380} loading="lazy" />
+        <Image src={summary} alt="" width={380} loading="lazy" />
+      </div>
+      <div class="txt">
+        <h3>Study Sphere</h3>
+        <p>Turns a student’s own notes into summaries and quizzes. Second place among software projects at our university’s open house.</p>
+        <p class="stack">Flutter, Dart, Firebase, Gemini</p>
+        <div class="acts">
+          <a class="btn small" href="/study-sphere.html">
+            See the app
+          </a>
+          <a class="btn small alt" href="https://www.youtube.com/watch?v=IlrLBcQi86M">
+            Watch the demo
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug">
+    <article class="plate try">
+      <GreekDemo>
+        <h3>Greek or English?</h3>
+        <p>
+          Greeks often text in English letters. I trained a small model to tell the two apart, and it runs right here in your browser. It
+          gets 97% of sentences it has never seen right. <a href="/greek-or-english.html">How it works</a>
+        </p>
+      </GreekDemo>
+    </article>
+  </div>
+
+  <h3 class="more-title joint">Smaller ones</h3>
+  <ul class="smaller">
+    {smaller.map(({ name, what, stack, href }) => (
+      <li>
+        <a href={href}>
+          <b>{name}</b>
+          <span>{what}</span>
+          <span class="stack">{stack}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="all">
+    <a href={`${me.github}?tab=repositories`}>Everything on GitHub</a>
+  </p>
+</section>

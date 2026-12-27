@@ -1,0 +1,49 @@
+---
+import About from '../components/About.astro';
+import Certificates from '../components/Certificates.astro';
+import Contact from '../components/Contact.astro';
+import Experience from '../components/Experience.astro';
+import Hero from '../components/Hero.astro';
+import Tools from '../components/Tools.astro';
+import Work from '../components/Work.astro';
+import { me } from '../data/site';
+import Page from '../layouts/Page.astro';
+import '../styles/home.css';
+
+const description =
+  'Software developer in Islamabad. Piping tools for a CAD platform in C++ and TypeScript at work, and pipelines for data and language in Python on my own.';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: me.name,
+    jobTitle: 'Software Developer',
+    worksFor: { '@type': 'Organization', name: 'Shanghai Zixel Technologies' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'COMSATS University Islamabad, Wah Campus' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
+    email: me.email,
+    url: Astro.site,
+    sameAs: [me.github, me.linkedin],
+    knowsAbout: ['C++', 'TypeScript', 'Python', 'Machine learning', 'Natural language processing', 'CAD software'],
+  },
+};
+---
+
+<Page title="Danyal Shah, software developer: CAD, data and language" {description} home data={person}>
+  <Hero />
+  <div class="beside">
+    <div class="spine" aria-hidden="true"></div>
+    <Work />
+    <div class="rail" style="--at:22%" aria-hidden="true"></div>
+    <Experience />
+    <div class="rail" style="--at:70%" aria-hidden="true"></div>
+    <Tools />
+    <div class="rail" style="--at:36%" aria-hidden="true"></div>
+    <About />
+    <div class="rail" style="--at:58%" aria-hidden="true"></div>
+    <Certificates />
+    <div class="tail"></div>
+  </div>
+  <Contact />
+</Page>

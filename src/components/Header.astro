@@ -1,0 +1,58 @@
+---
+import { me } from '../data/site';
+import Logo from './Logo.astro';
+
+const { home = false } = Astro.props;
+const at = home ? '' : '/';
+const links = [
+  ['Work', 'work'],
+  ['Experience', 'experience'],
+  ['Tools', 'tools'],
+  ['About', 'about'],
+  ['Contact', 'contact'],
+];
+---
+
+<header class="top">
+  <a class="brand" href={home ? '#main' : '/'}>
+    <Logo />
+    Danyal Shah
+  </a>
+  <nav aria-label="Main" id="menu">
+    {links.map(([name, id]) => (
+      <a href={`${at}#${id}`}>{name}</a>
+    ))}
+  </nav>
+  <a class="btn small cv" href={me.cv}>
+    <span>Download&nbsp;</span>CV
+  </a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">
+    <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
+      <path d="M1 2h20M1 8h20M1 14h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+    </svg>
+    <span class="hidden">Menu</span>
+  </button>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('button.menu')!;
+  const top = menu.closest('header')!;
+  const set = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    top.classList.toggle('open', open);
+  };
+  menu.addEventListener('click', () => set(menu.getAttribute('aria-expanded') !== 'true'));
+  top.addEventListener('click', (event) => (event.target as Element).closest('nav a') && set(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !top.classList.contains('open')) return;
+    set(false);
+    menu.focus();
+  });
+
+  // Once the first screen is out of view the header comes back as a bar.
+  const first = document.querySelector('.hero, .case-top');
+  if (first)
+    new IntersectionObserver(([entry]) => top.classList.toggle('bar', !entry!.isIntersecting && entry!.boundingClientRect.top < 0)).observe(
+      first,
+    );
+</script>

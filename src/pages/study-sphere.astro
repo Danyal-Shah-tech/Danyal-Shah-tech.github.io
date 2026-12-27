@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import quizSetup from '../assets/projects/quiz-setup.webp';
+import quiz from '../assets/projects/quiz.webp';
+import summary from '../assets/projects/summary-setup.webp';
+import upload from '../assets/projects/upload.webp';
+import Case from '../layouts/Case.astro';
+
+const screens = [
+  { image: upload, text: 'Upload a note and choose who sees it' },
+  { image: summary, text: 'Pick how long the summary should be' },
+  { image: quizSetup, text: 'Set the difficulty and number of questions' },
+  { image: quiz, text: 'Practise with a quiz made from the note' },
+];
+---
+
+<Case
+  title="Study Sphere | Danyal Shah"
+  description="A study app that turns students’ own notes into summaries and quizzes. Second place among CS software projects at CUI Wah Open House 2025."
+  heading="Study Sphere"
+  lead="A mobile app that turns a student’s own notes into summaries and quizzes, with group chat to study together. It came second among CS software projects at our university’s open house."
+  facts={[
+    ['What', 'Final-year project, February to November 2025'],
+    ['Team', 'Two of us, with Muhammad Talal Hassan'],
+    ['Supervisor', 'Ms. Maha Rasheed'],
+    ['Tools', 'Flutter, Dart, Firebase, Gemini API'],
+  ]}
+  next={{ href: '/data-loss.html', name: 'The pipes that vanished' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://www.youtube.com/watch?v=IlrLBcQi86M">
+      Watch the demo
+    </a>
+    <a class="btn alt" href="https://github.com/Danyal-Shah-tech/StudySphere">
+      Read the code
+    </a>
+  </div>
+  <ul slot="wide" class="screens-row">
+    {screens.map(({ image, text }) => (
+      <li>
+        <Image src={image} alt="" width={460} loading="lazy" />
+        <span>{text}</span>
+      </li>
+    ))}
+  </ul>
+  <h2>The idea</h2>
+  <p>
+    Students already write notes. Turning those notes into something to revise from takes time. In Study Sphere you upload a note, get a
+    summary and a quiz made from it, and study with classmates in the same app.
+  </p>
+  <h2>What it does</h2>
+  <ul>
+    <li>Makes summaries and quizzes from your own notes with Google’s Gemini API.</li>
+    <li>Lets students share material and talk in group chat as it happens.</li>
+    <li>Gives administrators a way to review what gets shared.</li>
+  </ul>
+  <h2>My part</h2>
+  <ul>
+    <li>I wrote the project plan, the requirements document and the UML models.</li>
+    <li>I built the app together with Talal in Flutter, Dart and Firebase.</li>
+    <li>I led the testing and wrote up 21 test cases for the main tasks.</li>
+  </ul>
+  <h2>What I learned</h2>
+  <p>
+    Testing showed that a student could upload a file, make a quiz and get a score. Whether the questions helped them understand the notes
+    was much harder to test.
+  </p>
+  <p>
+    When I used it myself, notes that mixed English terms with Roman Urdu explanations gave weaker summaries and quizzes. That is one reason
+    I keep working on how models handle the language people really write.
+  </p>
+</Case>

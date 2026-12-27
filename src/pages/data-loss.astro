@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import vanish from '../assets/pipes/vanish.webp';
+import LostSaves from '../components/LostSaves.astro';
+import Case from '../layouts/Case.astro';
+---
+
+<Case
+  title="The pipes that vanished | Danyal Shah"
+  description="How I traced disappearing pipes in a production CAD platform to saves that the server had rejected, and closed more than five kinds of data loss."
+  heading="The pipes that vanished"
+  lead="Engineers using ZCAD saved their work and found pipes missing when they came back. My first diagnosis was wrong. The server logs showed me the real cause."
+  facts={[
+    ['Where', 'Zixel, 2026'],
+    ['Product', 'ZCAD, a CAD platform in the browser'],
+    ['Tools', 'C++, Protocol Buffers, Vue 3, TypeScript'],
+    ['Result', 'More than five kinds of data loss closed'],
+  ]}
+  next={{ href: '/mohar.html', name: 'Mohar' }}
+>
+  <Image
+    slot="wide"
+    class="wide"
+    src={vanish}
+    alt="A yellow pipe network with one run missing. Only its dashed outline is left."
+    widths={[600, 1000, 1716]}
+    sizes="(width < 1180px) 100vw, 1144px"
+  />
+  <h2>What people saw</h2>
+  <p>
+    In ZCAD’s piping module, engineers route pipes and place fittings inside an assembly. After some actions, such as undo, confirming an
+    edit, reloading or saving, some of the pipes were gone. In CAD, lost geometry is lost work.
+  </p>
+  <h2>Where I looked first</h2>
+  <p>
+    The pipes disappeared after undo and reload, so I assumed the browser was rebuilding its own state badly. I went through the undo and
+    redo snapshots and the way the client restores a model, and fixed what I found there.
+  </p>
+  <p>Some cases got better. Others kept coming back, which told me I was treating effects.</p>
+  <h2>What the logs said</h2>
+  <p>
+    I followed the requests through the backend’s logs and traces. The server was rejecting some batches of changes. Those pipes had never
+    been stored. A reload only showed a loss that had already happened.
+  </p>
+  <LostSaves />
+  <h2>The fix</h2>
+  <p>
+    I followed each rejected save back to its cause and fixed the problems where they started. Case by case, that closed more than five
+    separate kinds of data loss across undo, edit confirmation, reload and save.
+  </p>
+  <h2>What I took from it</h2>
+  <p>A bug can show up in one place and start in another. I follow the data from end to end before I trust my first idea.</p>
+  <p class="small">I left out private code and internal details on purpose.</p>
+</Case>

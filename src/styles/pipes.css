@@ -1,0 +1,439 @@
+/* Everything here is placed in the drawing's own pixels, times --k. */
+.hero {
+  position: relative;
+  height: calc(1000 * var(--u));
+}
+.hero-text {
+  position: absolute;
+  z-index: 2;
+  left: var(--side);
+  top: calc(142 * var(--u));
+  width: calc(790 * var(--u));
+}
+.hero h1 {
+  font-size: calc(150 * var(--u));
+  line-height: 0.85;
+}
+.lead {
+  font-size: max(18px, calc(22 * var(--u)));
+  line-height: 1.42;
+  width: calc(600 * var(--u));
+  margin-top: calc(26 * var(--u));
+  color: var(--text);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: calc(26 * var(--u));
+}
+
+.works {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.works picture {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.pipes {
+  width: calc(1520 * var(--k));
+  max-width: none;
+}
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  height: calc(44 * var(--k));
+  padding: 0 calc(15 * var(--k));
+  border-radius: calc(5 * var(--k));
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(31 * var(--k));
+  line-height: calc(42 * var(--k));
+  white-space: nowrap;
+  box-shadow:
+    inset 0 calc(2 * var(--k)) 0 rgb(255 255 255 / 0.32),
+    inset 0 calc(-3 * var(--k)) 0 rgb(0 0 0 / 0.2),
+    calc(5 * var(--k)) calc(8 * var(--k)) calc(9 * var(--k)) rgb(16 35 63 / 0.2);
+  will-change: transform;
+}
+.word.ur {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.js .word {
+  display: block;
+  visibility: hidden;
+}
+.js .words.ready .word {
+  visibility: visible;
+}
+
+/* The gap, and the same elbow as a picture that fills it. */
+.fit {
+  position: absolute;
+  z-index: 3;
+  left: calc(1164 * var(--k));
+  top: calc(132 * var(--k));
+  width: calc(356 * var(--k));
+  height: calc(370 * var(--k));
+  background: url('../assets/pipes/fitted.webp') 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.js .works:not(.done) .fit {
+  visibility: hidden;
+}
+
+.wheel {
+  position: absolute;
+  z-index: 4;
+  left: calc(1112 * var(--k));
+  top: calc(152 * var(--k));
+  width: calc(160 * var(--k));
+  height: calc(160 * var(--k));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.wheel::before,
+.part::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+/* The main picture shows the wheel at rest. These are its other positions. */
+.wheel.turns::before {
+  inset: 0;
+  background: var(--sheet) calc(var(--f, 0) * 100% / 9) 0 / 1000% 100%;
+}
+
+.part {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  left: calc(1100 * var(--k));
+  top: calc(352 * var(--k));
+  width: calc(150 * var(--k));
+  height: calc(222 * var(--k));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .works:not(.done) .part {
+  display: block;
+}
+.part:active {
+  cursor: grabbing;
+}
+.part::before {
+  left: calc(-74 * var(--k));
+  top: calc(-40 * var(--k));
+  width: calc(400 * var(--k));
+  height: calc(460 * var(--k));
+  background: url('../assets/pipes/part-first.webp') 0 0 / 100% 100%;
+}
+.part.turns::before {
+  background: var(--sheet) calc(var(--f, 0) * 100% / 9) 0 / 1000% 100%;
+}
+.hint {
+  position: absolute;
+  z-index: 3;
+  left: calc(880 * var(--u));
+  top: calc(412 * var(--u));
+  width: calc(192 * var(--u));
+  min-width: 168px;
+  text-wrap: balance;
+  text-align: right;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.works.done .hint {
+  left: calc(1040 * var(--u));
+  width: calc(230 * var(--u));
+}
+html:not(.js) .hint {
+  display: none;
+}
+
+.tags {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: calc(736 * var(--k));
+}
+/* Each tag hangs from a point at the top middle of its box. */
+.tags li {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * var(--k));
+  width: calc(236 * var(--k));
+  height: calc(170 * var(--k));
+  padding: calc(80 * var(--k)) calc(14 * var(--k)) 0;
+  text-align: center;
+}
+.tags li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(-10 * var(--k));
+  top: calc(-14 * var(--k));
+  width: calc(300 * var(--k));
+  height: calc(250 * var(--k));
+  background: url('../assets/pipes/tag.webp') 0 0 / 100% 100%;
+}
+.tags b {
+  display: block;
+  font: 900 calc(42 * var(--k)) / 0.9 var(--condensed);
+  letter-spacing: -0.01em;
+}
+.tags span {
+  display: block;
+  font-size: max(14px, calc(16 * var(--k)));
+  line-height: 1.12;
+  margin-top: 3px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* The pipe beside the text: one strip, stretched, with clamps, joints and branches laid over it. */
+.beside {
+  position: relative;
+}
+.spine {
+  position: absolute;
+  inset: 0 auto 0 calc(20 * var(--u));
+  width: calc(230 * var(--u));
+  background: url('../assets/pipes/spine.webp') 0 0 / 100% calc(16 * var(--u)) repeat-y;
+}
+.joint,
+.plug,
+.held {
+  position: relative;
+}
+.joint::before,
+.plug::before,
+.held::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(-156 * var(--u));
+  width: calc(230 * var(--u));
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.joint::before {
+  top: calc(44px - 155 * var(--u));
+  height: calc(310 * var(--u));
+  background-image: url('../assets/pipes/spine-joint.webp');
+}
+.held::before {
+  top: calc(44px - 115 * var(--u));
+  height: calc(230 * var(--u));
+  background-image: url('../assets/pipes/spine-clamp.webp');
+}
+.plug::before {
+  top: calc(50% - 130 * var(--u));
+  height: calc(260 * var(--u));
+  background-image: url('../assets/pipes/branch.webp');
+}
+.rail {
+  display: none;
+  position: relative;
+  height: calc(80 * var(--s));
+  margin-top: 56px;
+}
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(150 * var(--s));
+  background: url('../assets/pipes/rail-strip.webp') 0 0 / auto 100% repeat-x;
+}
+.rail::after {
+  left: calc(var(--at, 24%) - 60 * var(--s));
+  width: calc(140 * var(--s));
+  background: url('../assets/pipes/rail-joint.webp') 0 0 / 100% 100%;
+}
+
+/* The way out, above the contact form. */
+.outlet {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: calc(1440 * var(--u));
+  height: calc(460 * var(--u));
+  background: url('../assets/pipes/outlet.webp') 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.drops {
+  position: absolute;
+  z-index: 0;
+  left: calc(1060 * var(--u));
+  top: calc(340 * var(--u));
+}
+.drops .word {
+  display: block;
+  visibility: visible;
+  transform: translate(calc(var(--x) * var(--k)), calc(var(--y) * var(--k))) translate(-50%, 0) rotate(var(--r));
+}
+
+@media (width < 1180px) {
+  .hero {
+    overflow-x: clip;
+    height: auto;
+    padding-top: 96px;
+  }
+  .hero-text {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    margin: 0 var(--side);
+  }
+  .hero h1 {
+    font-size: clamp(72px, 23.5vw, 150px);
+    line-height: 0.86;
+  }
+  .lead {
+    font-size: 19px;
+    width: auto;
+    max-width: 640px;
+    margin-top: 18px;
+  }
+  .row {
+    margin-top: 22px;
+  }
+  .works {
+    position: relative;
+    inset: auto;
+    height: calc(546 * var(--k));
+    margin-top: 18px;
+    overflow-x: clip;
+  }
+  .works picture {
+    left: auto;
+    right: 0;
+    width: 100%;
+    height: calc(650 * var(--k));
+    overflow: hidden;
+  }
+  .pipes {
+    position: absolute;
+    right: 0;
+    width: calc(2000 * var(--k));
+  }
+  /* Measured from the right edge, where the gap's way in is 162.7 pixels in and 103.3 down. */
+  .fit {
+    left: auto;
+    right: calc(-83.3 * var(--k));
+    top: calc(3.3 * var(--k));
+  }
+  .wheel {
+    left: auto;
+    right: calc(164.7 * var(--k));
+    top: calc(23.3 * var(--k));
+  }
+  .part {
+    left: auto;
+    right: calc(192.7 * var(--k));
+    top: calc(193.3 * var(--k));
+  }
+  .hint,
+  .works.done .hint {
+    left: auto;
+    right: calc(362 * var(--k));
+    top: calc(285 * var(--k));
+    width: 156px;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .works.done .hint {
+    right: calc(190 * var(--k));
+    width: 210px;
+  }
+  .words {
+    overflow: hidden;
+    height: calc(546 * var(--k));
+  }
+  .tags {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, calc(303 * var(--k)));
+    justify-content: center;
+    row-gap: calc(-8 * var(--k));
+  }
+  .tags li {
+    position: relative;
+    left: 0;
+    width: calc(280 * var(--k));
+    height: calc(229 * var(--k));
+    margin: 0 auto;
+    padding: calc(94 * var(--k)) calc(16 * var(--k)) 0;
+  }
+  .tags li::before {
+    left: calc(-10 * var(--k));
+    top: calc(-16.7 * var(--k));
+    width: calc(333.3 * var(--k));
+    height: calc(316.7 * var(--k));
+    background-image: url('../assets/pipes/tag-small.webp');
+  }
+  .tags b {
+    font-size: calc(58 * var(--k));
+  }
+  .tags span {
+    font-size: calc(25 * var(--k));
+    line-height: 1.15;
+  }
+
+  .spine,
+  .joint::before,
+  .plug::before,
+  .held::before {
+    display: none;
+  }
+  /* Small screens get a slim pipe between sections instead. */
+  .rail {
+    display: block;
+  }
+  .outlet {
+    left: auto;
+    right: 0;
+    width: 100%;
+    height: calc(260 * var(--s));
+    background: url('../assets/pipes/outlet-small.webp') 100% 0 / auto 100% no-repeat;
+  }
+  .drops {
+    left: auto;
+    right: calc(140 * var(--k));
+    top: calc(256 * var(--k));
+  }
+}
+@media (760px <= width < 1180px) {
+  .tags {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

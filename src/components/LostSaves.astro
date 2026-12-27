@@ -1,0 +1,110 @@
+---
+// A small working model of the bug on the data-loss page. It has nothing of ZCAD in it.
+---
+
+<figure class="lost plate">
+  <div class="screens">
+    <div>
+      <h3>What you see</h3>
+      <div class="pipes-row seen" role="img" aria-label="Three pipes"></div>
+    </div>
+    <div>
+      <h3>What the server has</h3>
+      <div class="pipes-row stored" role="img" aria-label="Three pipes"></div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="btn small draw" type="button">
+      Draw a pipe
+    </button>
+    <button class="btn small alt reload" type="button">
+      Reload the page
+    </button>
+    <button class="btn small alt logs" type="button" aria-expanded="false">
+      Show the server log
+    </button>
+  </div>
+  <p class="said" role="status">
+    Draw a few pipes, then reload.
+  </p>
+  <ol class="log" hidden></ol>
+  <figcaption>A small model of the bug that I made for this page. It isn’t ZCAD.</figcaption>
+</figure>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.lost')!;
+  const find = <T extends HTMLElement = HTMLElement>(name: string) => box.querySelector<T>(name)!;
+  const [seen, stored, said, log] = [find('.seen'), find('.stored'), find('.said'), find('.log')];
+  const draw = find<HTMLButtonElement>('.draw');
+  const MOST = 9;
+  let next = 4;
+  let screen = [1, 2, 3];
+  let server = [1, 2, 3];
+  let saves = 0;
+
+  const paint = (row: HTMLElement, pipes: number[], gone: number[] = []) => {
+    row.replaceChildren(
+      ...Array.from({ length: MOST }, (_, i) => {
+        const el = document.createElement('i');
+        if (pipes.includes(i + 1)) el.className = 'on';
+        else if (gone.includes(i + 1)) el.className = 'gone';
+        return el;
+      }),
+    );
+    row.setAttribute('aria-label', `${pipes.length} pipes${gone.length ? `, ${gone.length} missing` : ''}`);
+  };
+  const note = (text: string, bad = false) => {
+    const line = document.createElement('li');
+    line.textContent = text;
+    if (bad) line.className = 'bad';
+    log.append(line);
+  };
+  const start = () => {
+    screen = [1, 2, 3];
+    server = [1, 2, 3];
+    next = 4;
+    saves = 0;
+    log.replaceChildren();
+    draw.textContent = 'Draw a pipe';
+  };
+
+  draw.addEventListener('click', () => {
+    if (next > MOST) {
+      start();
+      said.textContent = 'Fresh model. Draw a few pipes, then reload.';
+    } else {
+      const pipe = next++;
+      saves++;
+      screen = [...screen, pipe];
+      const refused = saves % 3 === 2;
+      if (refused) note(`Save ${saves}: batch rejected, pipe ${pipe} not stored`, true);
+      else {
+        server = [...server, pipe];
+        note(`Save ${saves}: pipe ${pipe} stored`);
+      }
+      said.textContent =
+        refused && !log.hidden ? `Pipe ${pipe} is on your screen, but the server refused it.` : `Pipe ${pipe} is on your screen.`;
+      if (next > MOST) draw.textContent = 'Start again';
+    }
+    paint(seen, screen);
+    paint(stored, server);
+  });
+  find('.reload').addEventListener('click', () => {
+    const gone = screen.filter((pipe) => !server.includes(pipe));
+    screen = [...server];
+    note('Reload: model sent to the browser');
+    paint(seen, screen, gone);
+    said.textContent = gone.length
+      ? `Pipe ${gone.join(' and ')} vanished. The reload didn’t lose it: it was never stored.`
+      : 'Nothing is missing this time. Draw another one or two.';
+  });
+  const logs = find('.logs');
+  logs.addEventListener('click', () => {
+    log.hidden = !log.hidden;
+    logs.setAttribute('aria-expanded', String(!log.hidden));
+    logs.textContent = log.hidden ? 'Show the server log' : 'Hide the server log';
+    if (!log.hidden && !log.children.length) said.textContent = 'The log is empty. Draw a pipe first.';
+  });
+  paint(seen, screen);
+  paint(stored, server);
+</script>

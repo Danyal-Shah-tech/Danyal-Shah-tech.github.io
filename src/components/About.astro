@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/people/danyal.jpg';
+import { awards, me } from '../data/site';
+---
+
+<section class="in sec me" id="about">
+  <div class="plug photo">
+    <Image
+      src={photo}
+      alt="Danyal Shah in a black suit and tie"
+      widths={[340, 520, 720, 1040]}
+      sizes="(width < 760px) 90vw, 340px"
+      loading="lazy"
+    />
+  </div>
+  <div>
+    <h2>First in my family to graduate</h2>
+    <p>
+      I worked for two years to pay for my degree and tutored students all the way through it. I finished first in my batch, so I don’t take
+      a chance lightly.
+    </p>
+    <p>
+      I live in Islamabad and work remotely for a company in Shanghai. I’m open to software, AI and data roles, remote or here in the city.
+    </p>
+    <dl class="study">
+      <dt>BS Computer Science, Data Science</dt>
+      <dd>COMSATS University Islamabad, Wah Campus, 2022 to 2026. CGPA 3.98 of 4.00, with distinction</dd>
+      <dt>HSSC Pre-Engineering, grade A</dt>
+      <dd>Islamabad Model College for Boys, 2019</dd>
+    </dl>
+    <div class="acts">
+      <a class="btn small" href={me.cv}>
+        Download CV
+      </a>
+      <a class="btn small alt" href={me.academicCv}>
+        Academic CV
+      </a>
+    </div>
+  </div>
+  <div class="won">
+    <h3 class="joint">Awards and roles</h3>
+    <ul>
+      {awards.map(({ name, by }) => (
+        <li>
+          <b>{name}</b>
+          <span>{by}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

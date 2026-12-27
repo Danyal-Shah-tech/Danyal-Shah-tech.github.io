@@ -1,0 +1,353 @@
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-900-normal.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --wall: #e8ecef;
+  --ink: #14171c;
+  --text: #2b323a;
+  --soft: #48515c;
+  --yellow: #ffc400;
+  --blue: #2450f5;
+  --line: #c6ced6;
+  --card: #fff;
+  --condensed: 'Sofia Sans Extra Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --lift: 12px 18px 40px rgb(16 35 63 / 0.16), 3px 5px 10px rgb(16 35 63 / 0.12);
+  /* One pixel of the 1440 px drawing. The pipes and everything that has to line up with them use it. */
+  --u: min(1px, 100vw / 1440);
+  /* The same pixel for the pipe pictures: small screens draw them at 60%. */
+  --k: var(--u);
+  --side: calc(176 * var(--u));
+  --right: calc(120 * var(--u));
+}
+@media (width < 1180px) {
+  :root {
+    --s: min(1px, 100vw / 390);
+    --k: calc(0.6 * var(--s));
+    --side: clamp(20px, 5vw, 56px);
+    --right: var(--side);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font:
+    400 18px/1.5 'Sofia Sans',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--condensed);
+  font-weight: 900;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(62px, 7.3vw, 104px);
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 60;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 6px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+.sheet {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.in {
+  position: relative;
+  z-index: 1;
+  margin-left: var(--side);
+  margin-right: var(--right);
+}
+.sec {
+  padding-top: clamp(72px, 8vw, 112px);
+}
+.sub {
+  font-size: 21px;
+  margin-top: 14px;
+  max-width: 620px;
+  color: var(--text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease-out;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn:hover {
+  background: #2f3640;
+}
+.btn.alt {
+  background: transparent;
+  color: var(--ink);
+}
+.btn.alt:hover {
+  background: rgb(20 23 28 / 0.08);
+}
+.btn.small {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 17px;
+}
+
+/* Header */
+.top {
+  position: absolute;
+  z-index: 30;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  height: 84px;
+  padding: 0 calc(120 * var(--u)) 0 calc(44 * var(--u));
+}
+.brand svg,
+.top .menu {
+  flex: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top nav {
+  display: flex;
+  gap: 28px;
+  margin-right: auto;
+  font-weight: 600;
+  font-size: 17px;
+}
+.top nav a {
+  text-decoration: none;
+  padding: 10px 0;
+}
+.top nav a:hover {
+  text-decoration: underline;
+}
+.top .menu {
+  display: none;
+}
+.top.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 68px;
+  padding-inline: max(calc(44 * var(--u)), calc((100vw - 1440px) / 2 + 44px)) max(calc(120 * var(--u)), calc((100vw - 1440px) / 2 + 120px));
+  background: rgb(232 236 239 / 0.97);
+  box-shadow: 0 6px 24px rgb(16 35 63 / 0.14);
+  animation: drop 0.25s ease-out;
+}
+@keyframes drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (width < 1180px) {
+  .top,
+  .top.bar {
+    padding-inline: var(--side);
+    gap: 24px;
+  }
+}
+@media (width < 860px) {
+  .top,
+  .top.bar {
+    height: 68px;
+    gap: 12px;
+  }
+  .brand {
+    margin-right: auto;
+    font-size: 18px;
+    gap: 10px;
+  }
+  .brand svg {
+    width: 38px;
+    height: 38px;
+  }
+  .top nav {
+    display: none;
+  }
+  .js .top .menu {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background: none;
+    padding: 0;
+  }
+  .top.open {
+    background: var(--wall);
+  }
+  .top.open nav {
+    position: absolute;
+    inset: 68px 0 auto;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 4px var(--side) 20px;
+    background: var(--wall);
+    box-shadow: 0 18px 30px rgb(16 35 63 / 0.18);
+    font: 900 40px/1 var(--condensed);
+  }
+  .top.open nav a {
+    padding: 12px 0;
+    border-bottom: 1.5px solid var(--line);
+  }
+}
+@media (width < 400px) {
+  .top .cv span {
+    display: none;
+  }
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin: 0 var(--right) 0 var(--side);
+  padding: 28px 0 36px;
+  border-top: 1.5px solid var(--line);
+  color: var(--soft);
+  font-size: 16px;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+footer a {
+  padding: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  .top nav,
+  .top .btn,
+  .works,
+  .spine {
+    display: none !important;
+  }
+}

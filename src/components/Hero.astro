@@ -1,0 +1,66 @@
+---
+import hero1 from '../assets/pipes/hero-1x.webp';
+import hero2 from '../assets/pipes/hero.webp';
+import heroSmall from '../assets/pipes/hero-small.webp';
+import part from '../assets/pipes/part.webp';
+import wheel from '../assets/pipes/wheel.webp';
+import { sentences, tags } from '../data/site';
+---
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>I build pipelines. Both&nbsp;kinds.</h1>
+    <p class="lead">
+      At work, the piping tools in a CAD platform that runs in your browser. On my own, pipelines for data and language, like this one:
+      yellow words are Urdu, blue ones are English.
+    </p>
+    <div class="row">
+      <a class="btn" href="#work">
+        See my work
+      </a>
+      <a class="btn alt" href="#contact">
+        Write to me
+      </a>
+    </div>
+  </div>
+
+  <div class="works" data-part={part.src} data-wheel={wheel.src}>
+    <div class="words" aria-hidden="true">
+      {sentences.flatMap((words, s) =>
+        words.map(({ t, u }, i) => <span class:list={['word', { ur: u, first: i === 0 && s > 0 }]}>{t}</span>),
+      )}
+    </div>
+    <picture>
+      <source media="(width < 1180px)" srcset={heroSmall.src} width="1200" height="390" />
+      <img
+        class="pipes"
+        src={hero1.src}
+        srcset={`${hero1.src} 1x, ${hero2.src} 2x`}
+        width="1520"
+        height="1000"
+        alt=""
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="fit"></div>
+    <button class="wheel" type="button" aria-label="Stop the moving words"></button>
+    <p class="hint" role="status">
+      One part is loose. Drag it into the gap.
+    </p>
+    <button class="part" type="button" aria-label="Put the loose part into the gap"></button>
+  </div>
+
+  <ul class="tags">
+    {tags.map(({ big, small }, i) => (
+      <li style={`--x:${176 + i * 276}`}>
+        <b>{big}</b>
+        <span>{small}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import { plumb } from '../scripts/plumb';
+  plumb(document.querySelector<HTMLElement>('.works')!);
+</script>

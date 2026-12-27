@@ -1,0 +1,108 @@
+---
+import dial from '../assets/pipes/dial.webp';
+import model from '../data/greek.json?url';
+
+const { first = 'kalimera ti kaneis simera' } = Astro.props;
+const examples = [
+  { say: 'kalimera ti kaneis simera', means: 'good morning, how are you today' },
+  { say: '8elw na sou pw kati', means: 'I want to tell you something. The 8 stands for the Greek letter θ' },
+  { say: 'see you at 8' },
+];
+---
+
+<div class="greek" data-model={model}>
+  <div class="ask">
+    <slot />
+    <label for="greek-text">Type a message</label>
+    <input id="greek-text" type="text" value={first} maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <p class="letters" aria-hidden="true"></p>
+    <p class="answer" role="status">
+      <b>Greek.</b> It means “good morning, how are you today”.
+    </p>
+    <div class="examples">
+      <span>Try one:</span>
+      {examples.map(({ say, means }) => (
+        <button type="button" data-say={say} data-means={means}>
+          {say}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="dial">
+    <div class="gauge">
+      <img src={dial.src} width="372" height="340" alt="" loading="lazy" />
+      <svg class="needle" viewBox="-60 -60 120 120" aria-hidden="true">
+        <path d="M-20-4.500 72-1.200v2.400L-20 4.500Z" fill="#E8321C"></path>
+        <circle r="10" fill="#1C2026"></circle>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { read, verdict, type Model } from '../scripts/greek';
+
+  for (const box of document.querySelectorAll<HTMLElement>('.greek')) {
+    const input = box.querySelector('input')!;
+    const answer = box.querySelector<HTMLElement>('.answer')!;
+    const letters = box.querySelector<HTMLElement>('.letters')!;
+    const needle = box.querySelector<SVGElement>('.needle')!;
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('.examples button')];
+    let model: Promise<Model> | undefined;
+
+    const show = async () => {
+      model ??= fetch(box.dataset.model!).then((reply) => {
+        if (!reply.ok) throw new Error(String(reply.status));
+        return reply.json() as Promise<Model>;
+      });
+      let reading;
+      try {
+        reading = read(input.value, await model);
+      } catch {
+        model = undefined;
+        answer.textContent = 'The model didn’t load. Check your connection and type again.';
+        return;
+      }
+      needle.style.setProperty('--turn', `${144 + 252 * (reading?.greek ?? 0.5)}deg`);
+      letters.replaceChildren();
+      if (!reading) {
+        answer.textContent = input.value.trim()
+          ? 'Use Latin letters: this model reads Greek written the way people text it.'
+          : 'Waiting for a message.';
+        return;
+      }
+      const strongest = Math.max(0.12, ...reading.lean.map(Math.abs));
+      letters.append(
+        ...[...reading.text].map((letter, i) => {
+          const el = document.createElement('span');
+          const pull = reading.lean[i]! / strongest;
+          el.textContent = letter;
+          el.style.setProperty('--pull', Math.abs(pull).toFixed(2));
+          el.className = pull > 0 ? 'to-greek' : 'to-english';
+          return el;
+        }),
+      );
+      const { answer: says, sure } = verdict(reading);
+      const means = buttons.find((button) => button.dataset.say === input.value)?.dataset.means;
+      const bold = document.createElement('b');
+      bold.textContent = says === 'Could be either' ? `${says}.` : `${says}, ${Math.min(99, Math.round(sure * 100))}% sure.`;
+      answer.replaceChildren(bold, means ? ` It means “${means}”.` : '');
+    };
+
+    input.addEventListener('input', show);
+    for (const button of buttons)
+      button.addEventListener('click', () => {
+        input.value = button.dataset.say!;
+        void show();
+      });
+    // The model is 110 KB, so it waits until someone gets near.
+    new IntersectionObserver(
+      ([entry], watcher) => {
+        if (!entry!.isIntersecting) return;
+        watcher.disconnect();
+        void show();
+      },
+      { rootMargin: '300px' },
+    ).observe(box);
+  }
+</script>

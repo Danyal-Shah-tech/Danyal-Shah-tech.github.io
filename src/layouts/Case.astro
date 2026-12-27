@@ -1,0 +1,55 @@
+---
+import Page from './Page.astro';
+import '../styles/case.css';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  facts: [name: string, value: string][];
+  next: { href: string; name: string };
+}
+const { title, description, heading, lead, facts, next } = Astro.props;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: heading,
+  description,
+  author: { '@type': 'Person', name: 'Danyal Shah', url: Astro.site },
+};
+---
+
+<Page {title} {description} data={article}>
+  <article class="case">
+    <div class="case-top">
+      <p class="back">
+        <a href="/#work">All work</a>
+      </p>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      <slot name="acts" />
+    </div>
+    <div class="rail" aria-hidden="true"></div>
+    <dl class="facts">
+      {facts.map(([name, value]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <slot name="wide" />
+    <div class="prose">
+      <slot />
+    </div>
+    <nav class="onward" aria-label="More work">
+      <a class="btn" href={next.href}>
+        Next: {next.name}
+      </a>
+      <a class="btn alt" href="/#contact">
+        Write to me
+      </a>
+    </nav>
+  </article>
+</Page>

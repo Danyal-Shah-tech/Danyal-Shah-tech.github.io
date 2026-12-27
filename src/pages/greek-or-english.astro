@@ -1,0 +1,81 @@
+---
+import GreekDemo from '../components/GreekDemo.astro';
+import Case from '../layouts/Case.astro';
+import '../styles/home.css';
+---
+
+<Case
+  title="Greek or English? | Danyal Shah"
+  description="A small language model that tells Greek typed in English letters from English, running in your browser, and what its first test hid from me."
+  heading="Greek or English?"
+  lead="Greeks often text in English letters, and everyone spells it their own way. Roman Urdu has the same problem. This small model tells Greek from English, and it runs in your browser: what you type stays with you."
+  facts={[
+    ['What', 'A text classifier'],
+    ['Learned from', 'Sentences I collected from public forums and web pages'],
+    ['Tools', 'Python, scikit-learn, TypeScript'],
+    ['Size', '17,000 letter patterns, 110 KB'],
+  ]}
+  next={{ href: '/study-sphere.html', name: 'Study Sphere' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://github.com/Danyal-Shah-tech/greeklish-english-classifier">
+      Read the code
+    </a>
+  </div>
+  <div slot="wide" class="plate wide-demo">
+    <GreekDemo>
+      <p>The line under each letter shows what it adds: yellow pulls towards Greek, blue towards English.</p>
+    </GreekDemo>
+  </div>
+  <h2>What it looks at</h2>
+  <p>
+    There is no fixed way to write Greek in English letters. “I want” can be <i>thelo</i>, <i>thelw</i> or <i>8elo</i>, because an 8 looks a
+    bit like θ. A model that knows whole words meets a new one all the time. This one looks at runs of one to four letters instead, such as{' '}
+    <i>th</i>, <i>ous</i> or <i>ksi</i>. Those stay the same across spellings.
+  </p>
+  <h2>What the first test hid</h2>
+  <p>
+    My first letter model scored 98% on sentences it had never seen, and then called “i love pizza” Greek. Its English had come from
+    encyclopedia pages, and so had the test. Both were missing the English people type.
+  </p>
+  <p>
+    So I added the 4,000 most common words of each language, spelled the Greek ones the many ways people type them, and mixed them into
+    short phrases for training. I also wrote 60 everyday messages to check it against while I worked. The first test’s sentences never went
+    into training.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Test</th>
+        <th>Whole words</th>
+        <th>Letter patterns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Forum sentences it had never seen</td>
+        <td>168 of 177</td>
+        <td>
+          <b>170 of 176</b>
+        </td>
+      </tr>
+      <tr>
+        <td>Everyday messages, 30 in each language</td>
+        <td>not tested</td>
+        <td>
+          <b>60 of 60</b>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">The counts differ by one because the second version also drops repeated sentences.</p>
+  <h2>What it gets wrong</h2>
+  <p>
+    I read all six mistakes. The labels say Greek, and the sentences are things like “true that”, “ummm” and a piece of an image link. The
+    model is right about them and the labels are wrong. The next step is a test set checked by hand.
+  </p>
+  <p>
+    It only knows two languages. Try some Roman Urdu and it will still answer Greek or English, sometimes with a lot of confidence. A model
+    like this can’t tell you that it has never seen something.
+  </p>
+</Case>

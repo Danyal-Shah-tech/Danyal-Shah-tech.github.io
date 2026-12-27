@@ -1,0 +1,22 @@
+---
+import { toolbox } from '../data/site';
+---
+
+<section class="in sec" id="tools">
+  <h2 class="held">What I work with</h2>
+  <div class="toolbox">
+    {toolbox.map(({ title, tools }) => (
+      <div class="kit joint">
+        <h3>{title}</h3>
+        <ul>
+          {tools.map(({ name, icon }) => (
+            <li>
+              {icon && <img src={icon.src} width="26" height="26" alt="" loading="lazy" />}
+              {name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
