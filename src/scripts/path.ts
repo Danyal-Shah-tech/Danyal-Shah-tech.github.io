@@ -16,6 +16,8 @@ export interface Run {
 interface Piece {
   length: number;
   at(s: number): { x: number; y: number; angle: number };
+  /** For bends: towards their centre, 0 at both ends and 1 halfway. */
+  inward?(s: number): { x: number; y: number };
 }
 
 const line = (x: number, y: number, angle: number, length: number): Piece => ({
@@ -35,6 +37,11 @@ const quarter = (x: number, y: number, angle: number, turn: 1 | -1): Piece => {
       const from = toCentre + Math.PI + turned;
       return { x: cx + Math.cos(from) * BEND, y: cy + Math.sin(from) * BEND, angle: angle + (turned * 180) / Math.PI };
     },
+    inward: (s) => {
+      const from = toCentre + Math.PI + turn * (s / BEND);
+      const much = Math.sin((s / BEND) * 2);
+      return { x: -Math.cos(from) * much, y: -Math.sin(from) * much };
+    },
   };
 };
 
@@ -51,6 +58,8 @@ export function route({ x, y, low, end, turnsDown }: Run) {
   const toLow = pieces[0]!.length + pieces[1]!.length + pieces[2]!.length;
   return {
     length,
+    /** How far it is to the glass, which starts under the fitted part's flange. */
+    glass: pieces[0]!.length + 39,
     /** How far it is to the start of the lower run. */
     low: toLow,
     /** The point `s` along the way. `tilt` turns text so that it reads left to right on the lower run. */
@@ -62,7 +71,7 @@ export function route({ x, y, low, end, turnsDown }: Run) {
         return false;
       });
       const point = piece ? piece.at(left) : pieces.at(-1)!.at(pieces.at(-1)!.length);
-      return { x: point.x, y: point.y, tilt: point.angle - 180 };
+      return { x: point.x, y: point.y, tilt: point.angle - 180, inward: piece?.inward?.(left) ?? { x: 0, y: 0 } };
     },
     /** How far along the lower run's point `px` is. */
     along: (px: number) => toLow + (right - BEND - px),

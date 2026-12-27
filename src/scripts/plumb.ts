@@ -88,17 +88,19 @@ export function plumb(works: HTMLElement) {
     moves = words.map((el, i) => {
       const lean = Math.sin(i * 2.3 + 0.4) * 5;
       const points: Keyframe[] = [];
-      const steps = Math.ceil(way.length / 34);
-      for (let n = 0; n <= steps; n++) {
-        const at = (n / steps) * way.length;
-        const { x, y, tilt } = way.at(at);
+      // Long words are stiffer than the bends, so they cut the corner a little, and stay hidden until they reach the glass.
+      const cut = width(el) / 16;
+      const seen = way.glass - width(el) / 2 - 2;
+      const frame = (at: number, opacity: number): Keyframe => {
+        const { x, y, tilt, inward } = way.at(at);
         const sway = Math.sin(at / 95 + i * 1.9);
-        points.push({
-          offset: at / cycle,
-          opacity: 1,
-          transform: `translate(${(x * k).toFixed(1)}px, ${((y + sway * 5) * k).toFixed(1)}px) translate(-50%, -50%) rotate(${(tilt + lean * 0.6 + sway * 2.5).toFixed(2)}deg)`,
-        });
-      }
+        const [px, py] = [x + inward.x * cut, y + inward.y * cut + sway * 5].map((v) => (v * k).toFixed(1));
+        const turn = (tilt + lean * 0.6 + sway * 2.5).toFixed(2);
+        return { offset: at / cycle, opacity, transform: `translate(${px}px, ${py}px) translate(-50%, -50%) rotate(${turn}deg)` };
+      };
+      const steps = Math.ceil((way.length - seen) / 34);
+      points.push(frame(0, 0), frame(seen, 0));
+      for (let n = 0; n <= steps; n++) points.push(frame(seen + (n / steps) * (way.length - seen), 1));
       const last = points.at(-1)!;
       points.push({ ...last, opacity: 0 }, { ...last, offset: 1, opacity: 0 });
       const move = el.animate(points, { duration: (cycle / SPEED) * 1000, iterations: Infinity });

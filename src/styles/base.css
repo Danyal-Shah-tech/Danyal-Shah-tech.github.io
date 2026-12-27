@@ -233,6 +233,9 @@ button {
 .top nav a:hover {
   text-decoration: underline;
 }
+.top .cv {
+  gap: 0.28em;
+}
 .top .menu {
   display: none;
 }
