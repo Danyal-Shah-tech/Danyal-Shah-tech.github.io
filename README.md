@@ -1,17 +1,17 @@
-# danyalshah.vercel.app
+# danyal-shah.vercel.app
 
 My portfolio. At work I build piping tools for a CAD platform. On my own I build pipelines for data and language. So the site is one long pipe: a part is loose at the top, and when you put it back, words start to flow. Yellow ones are Urdu, blue ones are English.
 
-**[Open the site](https://danyalshah.vercel.app)**
+**[Open the site](https://danyal-shah.vercel.app)**
 
 ![The first screen: a yellow pipe with one loose elbow, and words waiting in a glass pipe](public/og.png)
 
 ## Things that work
 
 - **The loose part.** Drag it, tap it, or press Enter on it. The red wheel stops and starts the words.
-- **[Greek or English?](https://danyalshah.vercel.app/greek-or-english.html)** A text classifier that runs in the browser and shows which letters made it decide. The model comes from [greeklish-english-classifier](https://github.com/Danyal-Shah-tech/greeklish-english-classifier), and a test checks that both give the same answers.
-- **[The pipes that vanished](https://danyalshah.vercel.app/data-loss.html).** A small working model of the hardest bug I have fixed, so you can lose a pipe yourself.
-- **[Mohar](https://danyalshah.vercel.app/mohar.html).** How my shop app decides who has gone quiet, and how I tested it.
+- **[Greek or English?](https://danyal-shah.vercel.app/greek-or-english.html)** A text classifier that runs in the browser and shows which letters made it decide. The model comes from [greeklish-english-classifier](https://github.com/Danyal-Shah-tech/greeklish-english-classifier), and a test checks that both give the same answers.
+- **[The pipes that vanished](https://danyal-shah.vercel.app/data-loss.html).** A small working model of the hardest bug I have fixed, so you can lose a pipe yourself.
+- **[Mohar](https://danyal-shah.vercel.app/mohar.html).** How my shop app decides who has gone quiet, and how I tested it.
 
 ## How it is built
 
