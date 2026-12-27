@@ -6,7 +6,6 @@ Live site: https://danyal-shah-tech.github.io/
 
 ## Pages
 - `index.html` — home: hero, stats, tool strip, about, experience, projects, skills, certificates, awards, education and contact
-- `research.html` — case study: explanation stability in LLM spam detection
 - `data-loss.html` — case study: tracing disappearing pipes to the server (Zixel)
 - `study-sphere.html` — case study: Study Sphere, final-year project
 
