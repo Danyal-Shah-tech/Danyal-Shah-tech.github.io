@@ -1,21 +1,49 @@
-# danyal-shah-tech.github.io
+# danyalshah.vercel.app
 
-Personal portfolio of **Danyal Shah**, software engineer (Applied AI & NLP) and gold-medal Computer Science graduate from COMSATS University Islamabad.
+My portfolio. At work I build piping tools for a CAD platform. On my own I build pipelines for data and language. So the site is one long pipe: a part is loose at the top, and when you put it back, words start to flow. Yellow ones are Urdu, blue ones are English.
 
-Live site: https://danyal-shah-tech.github.io/
+**[Open the site](https://danyalshah.vercel.app)**
 
-## Pages
-- `index.html` — home: hero, stats, tool strip, about, experience, projects, skills, certificates, awards, education and contact
-- `data-loss.html` — case study: tracing disappearing pipes to the server (Zixel)
-- `study-sphere.html` — case study: Study Sphere, final-year project
+![The first screen: a yellow pipe with one loose elbow, and words waiting in a glass pipe](public/og.png)
 
-## Structure
-- `assets/site.css`, `assets/site.js` — styles and behaviour (animations, filters, certificate viewer, contact form)
-- `assets/logos/`, `assets/tools/`, `assets/certs/`, `assets/img/` — company logos, tool icons, certificates and project images
-- `assets/*.pdf` — academic and industry CVs
-- `.github/workflows/pages.yml` — publishes to GitHub Pages on every push to `main`
+## Things that work
 
-## Contact form
-Messages are sent through FormSubmit (formsubmit.co) to danialshah989@gmail.com. The first message triggers a one-time activation email from FormSubmit.
+- **The loose part.** Drag it, tap it, or press Enter on it. The red wheel stops and starts the words.
+- **[Greek or English?](https://danyalshah.vercel.app/greek-or-english.html)** A text classifier that runs in the browser and shows which letters made it decide. The model comes from [greeklish-english-classifier](https://github.com/Danyal-Shah-tech/greeklish-english-classifier), and a test checks that both give the same answers.
+- **[The pipes that vanished](https://danyalshah.vercel.app/data-loss.html).** A small working model of the hardest bug I have fixed, so you can lose a pipe yourself.
+- **[Mohar](https://danyalshah.vercel.app/mohar.html).** How my shop app decides who has gone quiet, and how I tested it.
 
-Static HTML, CSS and JavaScript. No build step.
+## How it is built
+
+[Astro](https://astro.build) turns the pages into plain files. There is no framework in the browser: about 5 KB of TypeScript moves the part, the wheel and the words.
+
+The pipes are real 3D models, but nobody has to download a 3D engine. [`art/scenes.js`](art/scenes.js) builds them in three.js, a headless browser takes the pictures once, and the page lays them out with CSS. Each picture is stored as the most see-through layer that gives the right result, so shadows never double where two parts meet.
+
+Words follow a path made of straight runs and quarter circles ([`path.ts`](src/scripts/path.ts)) and move with the Web Animations API, so the page stays smooth while they do.
+
+```
+art/            3D parts and the script that takes their pictures
+src/data/       everything the site says about me, and the language model
+src/components/ sections of the front page and the demos
+src/pages/      front page and case studies
+src/scripts/    the loose part, the word path, the classifier
+tests/          unit tests, and browser tests on desktop and phone
+```
+
+## Run it
+
+You need Node 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+```sh
+npm run check && npm run lint && npm test
+npx playwright install chromium
+npm run build && npm run test:browser   # every page: accessibility, links, errors, and all the demos
+npm run art                             # draw the pipes again (takes a few minutes)
+```
+
+Text, photos and certificates are mine. The code is under the [MIT license](LICENSE).

@@ -1,0 +1,6 @@
+dist/
+.astro/
+package-lock.json
+src/data/greek.json
+tests/unit/greek-expected.json
+art/index.html
