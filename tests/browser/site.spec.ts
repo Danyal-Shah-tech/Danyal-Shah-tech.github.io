@@ -5,6 +5,7 @@ const PAGES = [
   '/',
   '/mohar.html',
   '/purza.html',
+  '/teesra.html',
   '/tonos.html',
   '/data-loss.html',
   '/study-sphere.html',

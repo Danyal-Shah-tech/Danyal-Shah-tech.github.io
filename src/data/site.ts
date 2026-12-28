@@ -183,12 +183,6 @@ export const smaller = [
     href: repo('Elevvo-Internship-Tasks'),
   },
   {
-    name: 'Roman Urdu reliability',
-    what: 'Do a model and its explanations hold when bohat becomes bohot or bht? Early days.',
-    stack: 'Python, LIME, Gradio',
-    href: repo('roman-urdu-reliability'),
-  },
-  {
     name: 'Daily AI Lab',
     what: 'One small piece of machine learning, language or algorithms, built from scratch almost every day.',
     stack: 'Python, NumPy, pytest',

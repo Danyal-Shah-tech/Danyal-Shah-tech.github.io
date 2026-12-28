@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import home from '../assets/projects/teesra-home.webp';
+import Case from '../layouts/Case.astro';
+
+const nahi = [
+  ['acha nahi hai', 'It isn’t good. A complaint.'],
+  ['koi masla nahi', 'No problem. Praise, though “problem” is right there.'],
+  ['mat lena', 'Don’t buy it. A warning about everything.'],
+];
+const agreed = [
+  { group: 'Buyers’ stars', share: 98 },
+  { group: 'Added labels', share: 82 },
+];
+---
+
+<Case
+  title="Teesra, how it decides | Danyal Shah"
+  description="Teesra reads product reviews in Roman Urdu or English and tells you what buyers complain about. How the engine copes with spelling, why I stopped trusting the labels, and how I tested it."
+  heading="Teesra"
+  lead="Paste a product’s reviews in Roman Urdu or English, and Teesra makes a call like a cricket umpire: out, not out, or umpire’s call. Teesra is Urdu for “the third”, as in the third umpire."
+  facts={[
+    ['What', 'A live web app, 2026'],
+    ['Inside', 'A language engine I wrote from scratch, no neural network'],
+    ['Tools', 'Python, NumPy, FastAPI, Next.js, TypeScript, Postgres, three.js'],
+    ['Tested on', '130 real reviews of products it had never seen'],
+  ]}
+  next={{ href: '/tonos.html', name: 'Tonos' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://teesra-reviews.vercel.app">
+      Open the live app
+    </a>
+    <a class="btn alt" href="https://github.com/Danyal-Shah-tech/roman-urdu-reliability">
+      Read the code
+    </a>
+  </div>
+  <Image
+    slot="wide"
+    class="wide"
+    src={home}
+    alt="Teesra’s decision on a pack of five t‑shirts: the stump painted Size is knocked out, and below it are the counts and a buyer’s own words for each topic"
+    widths={[600, 1000, 1600]}
+    sizes="(width < 1180px) 100vw, 1144px"
+  />
+  <h2>What stars hide</h2>
+  <p>
+    A pack of five t‑shirts has 173 reviews and 3.8 stars. One buyer gave it 4 stars and wrote{' '}
+    <i lang="ur-Latn">may ny xil mangwaya tha aur mujhy l mila hai</i>: I ordered XL and got L. The stars say buy it. The words say the size
+    may be wrong, and this buyer isn’t the only one. Teesra finds what every review says about size, quality, colour, price, delivery and
+    performance, and counts.
+  </p>
+  <h2>One word, many spellings</h2>
+  <p>
+    Roman Urdu has no fixed spelling. “Very” is <code>bohat</code>, <code>bohot</code>, <code>boht</code> or <code>bht</code>. The engine
+    groups spellings by how they sound and by the words people use around them, so what it learns from one counts for all. It found about
+    3,000 words that people spell in more than one way.
+  </p>
+  <h2>The labels were wrong</h2>
+  <p>
+    The reviews came with labels, happy or unhappy, that somebody had added later. The engine learned from them and did badly in ways that
+    made no sense. So 630 reviews were read and judged one by one, and compared with both the labels and the stars buyers had given.
+  </p>
+  <figure class="bars">
+    <figcaption>Agreed with the judged reviews</figcaption>
+    {agreed.map(({ group, share }) => (
+      <p>
+        <span>{group}</span>
+        <i style={`--share:${share}%`} />
+        <b>{share}%</b>
+      </p>
+    ))}
+  </figure>
+  <p>Nearly one label in five was wrong. I stopped using them, and the engine learned from the buyers’ own stars.</p>
+  <h2>What “nahi” does</h2>
+  <p>
+    Counting good and bad words isn’t enough, because <i lang="ur-Latn">nahi</i> turns them around.
+  </p>
+  <dl class="rules">
+    {nahi.map(([said, why]) => (
+      <>
+        <dt lang="ur-Latn">{said}</dt>
+        <dd>{why}</dd>
+      </>
+    ))}
+  </dl>
+  <p>
+    The model is a sum of word weights. So when Teesra underlines the words behind an answer, those are the words that decided it, and not a
+    guess made afterwards.
+  </p>
+  <h2>When the reviews can’t settle it</h2>
+  <p>
+    A thing is out when more than one in four buyers complain. A few reviews can mislead, so the engine also works out how far off that
+    share could be. For the t‑shirts, 27 of 84 buyers are unhappy with the size. The real share is likely between 26% and 39%, so size is
+    out. For colour it is 26 of 89, somewhere from 24% to 36%. The line is inside that range, so it’s the umpire’s call: Teesra shows you
+    the reviews, and you decide.
+  </p>
+  <h2>Testing it</h2>
+  <p>
+    130 of those reviews were picked and judged only after the engine was finished. On its first try it was right about 112 of the 113 it
+    called happy or unhappy, and 121 of the 128 times it called one topic, like size. It wasn’t sure about 5 more reviews, and it missed or
+    wasn’t sure about 23 more topics. I have fixed some of those since, so only that first try counts as a fair test.
+  </p>
+  <p>
+    I also wanted to know if it holds when only the spelling changes. With 474 reviews respelled five ways each, the answer changed 1.9% of
+    the time, against 2.8% without the spelling groups. That is the start of the research I would like to do next.
+  </p>
+  <h2>Where it goes wrong</h2>
+  <p>
+    It can’t tell a fake review from a real one, and sarcasm goes over its head. It doesn’t read Urdu script yet. If it misreads a review
+    you can correct it, and the call follows.
+  </p>
+  <h2>Your reviews</h2>
+  <p>
+    Daraz doesn’t let you copy text on a phone, so Teesra reads screenshots there. That happens on the phone, and the pictures are never
+    uploaded. What you paste is read in memory and not stored, unless you sign in and save it.
+  </p>
+</Case>

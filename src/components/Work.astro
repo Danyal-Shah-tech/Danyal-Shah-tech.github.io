@@ -5,6 +5,7 @@ import mohar from '../assets/projects/mohar-card.webp';
 import purza from '../assets/projects/purza-card.webp';
 import quiz from '../assets/projects/quiz.webp';
 import summary from '../assets/projects/summary-setup.webp';
+import teesra from '../assets/projects/teesra-card.webp';
 import tonos from '../assets/projects/tonos-card.webp';
 import upload from '../assets/projects/upload.webp';
 import { me, smaller } from '../data/site';
@@ -43,6 +44,34 @@ import GreekDemo from './GreekDemo.astro';
 
   <div class="plug">
     <article class="plate big">
+      <a class="pic teesra" href="https://teesra-reviews.vercel.app" tabindex="-1" aria-hidden="true">
+        <Image src={teesra} alt="" widths={[420, 600, 1200]} sizes="(width < 860px) 100vw, 600px" loading="lazy" />
+      </a>
+      <div class="txt">
+        <h3>Teesra</h3>
+        <p>
+          A third umpire for online shopping. Paste a product’s reviews in Roman Urdu or English, and it tells you what buyers complain
+          about and what they like.
+        </p>
+        <p>
+          <b>Right about 112 of the 113 reviews it called in its first test.</b> It learned from buyers’ stars, because the labels in the
+          data were often wrong.
+        </p>
+        <p class="stack">Python, NumPy, FastAPI, Next.js, TypeScript, Postgres</p>
+        <div class="acts">
+          <a class="btn small" href="https://teesra-reviews.vercel.app">
+            Open the live app
+          </a>
+          <a class="btn small alt" href="/teesra.html">
+            How it decides
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug">
+    <article class="plate big flip">
       <a class="pic tonos" href="https://tonos-greek.vercel.app" tabindex="-1" aria-hidden="true">
         <Image src={tonos} alt="" widths={[420, 600, 1200]} sizes="(width < 860px) 100vw, 600px" loading="lazy" />
       </a>
@@ -69,7 +98,7 @@ import GreekDemo from './GreekDemo.astro';
   </div>
 
   <div class="plug">
-    <article class="plate big flip">
+    <article class="plate big">
       <a class="pic mohar" href="https://mohar-cards.vercel.app" tabindex="-1" aria-hidden="true">
         <Image src={mohar} alt="" widths={[420, 600, 785]} sizes="(width < 760px) 100vw, 600px" loading="lazy" />
       </a>
