@@ -115,7 +115,7 @@ test('with reduced motion the part fits and nothing moves', async ({ page }) => 
 });
 
 test('Greek or English? answers as you type', async ({ page }) => {
-  await page.goto('/#work');
+  await page.goto('/greek-or-english.html');
   const input = page.getByLabel('Type a message');
   await input.scrollIntoViewIfNeeded();
   const answer = page.locator('.answer');
