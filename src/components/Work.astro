@@ -14,33 +14,6 @@ import GreekDemo from './GreekDemo.astro';
   <h2 class="held">Open one and try it</h2>
 
   <div class="plug">
-    <article class="plate big">
-      <a class="pic mohar" href="https://mohar-cards.vercel.app" tabindex="-1" aria-hidden="true">
-        <Image src={mohar} alt="" widths={[420, 600, 785]} sizes="(width < 760px) 100vw, 600px" loading="lazy" />
-      </a>
-      <div class="txt">
-        <h3>Mohar</h3>
-        <p>
-          A shop uploads its orders and gets a stamp card for every customer. Red rings are visits that should have happened by now, with a
-          message ready to send in English or Roman Urdu.
-        </p>
-        <p>
-          <b>Reads 100,000 orders in about a second.</b> I checked its rules against a real shop’s year of sales.
-        </p>
-        <p class="stack">Next.js, TypeScript, Python, FastAPI, Postgres</p>
-        <div class="acts">
-          <a class="btn small" href="https://mohar-cards.vercel.app">
-            Open the live app
-          </a>
-          <a class="btn small alt" href="/mohar.html">
-            How it decides
-          </a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="plug">
     <article class="plate big flip">
       <a class="pic purza" href="https://purza-machine.vercel.app" tabindex="-1" aria-hidden="true">
         <Image src={purza} alt="" widths={[420, 600, 1000]} sizes="(width < 860px) 100vw, 600px" loading="lazy" />
@@ -61,6 +34,33 @@ import GreekDemo from './GreekDemo.astro';
           </a>
           <a class="btn small alt" href="/purza.html">
             How it learned
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug">
+    <article class="plate big">
+      <a class="pic mohar" href="https://mohar-cards.vercel.app" tabindex="-1" aria-hidden="true">
+        <Image src={mohar} alt="" widths={[420, 600, 785]} sizes="(width < 760px) 100vw, 600px" loading="lazy" />
+      </a>
+      <div class="txt">
+        <h3>Mohar</h3>
+        <p>
+          A shop uploads its orders and gets a stamp card for every customer. Red rings are visits that should have happened by now, with a
+          message ready to send in English or Roman Urdu.
+        </p>
+        <p>
+          <b>Reads 100,000 orders in about a second.</b> I checked its rules against a real shop’s year of sales.
+        </p>
+        <p class="stack">Next.js, TypeScript, Python, FastAPI, Postgres</p>
+        <div class="acts">
+          <a class="btn small" href="https://mohar-cards.vercel.app">
+            Open the live app
+          </a>
+          <a class="btn small alt" href="/mohar.html">
+            How it decides
           </a>
         </div>
       </div>

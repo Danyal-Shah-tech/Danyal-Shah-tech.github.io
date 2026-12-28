@@ -11,8 +11,8 @@ My portfolio. At work I build piping tools for a CAD platform. On my own I build
 - **The loose part.** Drag it, tap it, or press Enter on it. The red wheel stops and starts the words.
 - **[Greek or English?](https://danyal-shah.vercel.app/greek-or-english.html)** A text classifier that runs in the browser and shows which letters made it decide. The model comes from [greeklish-english-classifier](https://github.com/Danyal-Shah-tech/greeklish-english-classifier), and a test checks that both give the same answers.
 - **[The pipes that vanished](https://danyal-shah.vercel.app/data-loss.html).** A small working model of the hardest bug I have fixed, so you can lose a pipe yourself.
-- **[Mohar](https://danyal-shah.vercel.app/mohar.html).** How my shop app decides who has gone quiet, and how I tested it.
 - **[Purza](https://danyal-shah.vercel.app/purza.html).** How my toy machine learned to read numbers drawn with a finger.
+- **[Mohar](https://danyal-shah.vercel.app/mohar.html).** How my shop app decides who has gone quiet, and how I tested it.
 
 ## How it is built
 
