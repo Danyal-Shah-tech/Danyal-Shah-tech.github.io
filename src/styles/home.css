@@ -58,6 +58,13 @@ h2 + .plug {
   position: absolute;
   width: 100%;
 }
+.big.flip {
+  grid-template-columns: 1fr 52.4%;
+}
+.flip .pic {
+  order: 1;
+  background: #79c4f0;
+}
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -537,6 +544,9 @@ details li::marker {
   .big {
     grid-template-columns: 46% 1fr;
   }
+  .big.flip {
+    grid-template-columns: 1fr 46%;
+  }
   .certs {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -559,11 +569,15 @@ details li::marker {
     padding-top: 48px;
   }
   .big,
+  .big.flip,
   .pair,
   .greek,
   .me,
   .say {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .flip .pic {
+    order: 0;
   }
   .big .pic {
     min-height: 0;

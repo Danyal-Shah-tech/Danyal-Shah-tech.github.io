@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import vanish from '../assets/pipes/vanish.webp';
 import mohar from '../assets/projects/mohar-card.webp';
+import purza from '../assets/projects/purza-card.webp';
 import quiz from '../assets/projects/quiz.webp';
 import summary from '../assets/projects/summary-setup.webp';
 import upload from '../assets/projects/upload.webp';
@@ -33,6 +34,33 @@ import GreekDemo from './GreekDemo.astro';
           </a>
           <a class="btn small alt" href="/mohar.html">
             How it decides
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug">
+    <article class="plate big flip">
+      <a class="pic purza" href="https://purza-machine.vercel.app" tabindex="-1" aria-hidden="true">
+        <Image src={purza} alt="" widths={[420, 600, 1000]} sizes="(width < 860px) 100vw, 600px" loading="lazy" />
+      </a>
+      <div class="txt">
+        <h3>Purza</h3>
+        <p>
+          A toy machine that runs nine algorithms I wrote from scratch. Plug in a cartridge, give it a drawing, a photo or some text, and
+          turn the handle.
+        </p>
+        <p>
+          <b>Reads 94 in 100 handwritten numbers it has never seen.</b> It also shows the lines of code that did it.
+        </p>
+        <p class="stack">Python, NumPy, FastAPI, Next.js, TypeScript, three.js</p>
+        <div class="acts">
+          <a class="btn small" href="https://purza-machine.vercel.app">
+            Open the live app
+          </a>
+          <a class="btn small alt" href="/purza.html">
+            How it learned
           </a>
         </div>
       </div>

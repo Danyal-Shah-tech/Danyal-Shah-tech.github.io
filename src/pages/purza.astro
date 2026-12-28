@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import home from '../assets/projects/purza-home.webp';
+import Case from '../layouts/Case.astro';
+
+const steps = [
+  { group: 'One set of scans', share: 72 },
+  { group: 'Two sets', share: 92 },
+  { group: 'And neighbours', share: 97 },
+];
+const cartridges = [
+  ['Read a number', 'softmax regression'],
+  ['Colours of a photo', 'k-means'],
+  ['Least road', 'Kruskal’s algorithm and union-find'],
+  ['Compare spellings', 'edit distance'],
+  ['Cut into tokens', 'byte pair encoding, the way chatbots read'],
+  ['Finish my word', 'a trie'],
+  ['Looks alike', 'principal component analysis'],
+  ['Drop repeats', 'MinHash and LSH'],
+  ['Grade a model', 'precision, recall and F1'],
+];
+---
+
+<Case
+  title="Purza, how it learned | Danyal Shah"
+  description="Purza is a toy machine that runs nine algorithms I wrote from scratch. How it learned to read numbers drawn with a finger, and how the 3D machine stays light."
+  heading="Purza"
+  lead="Purza is Urdu for a part of a machine. Here each part is a cartridge with an algorithm I wrote from scratch. You plug one in, give it something of yours and turn the handle."
+  facts={[
+    ['What', 'A live web app, 2026'],
+    ['Inside', 'Nine algorithms from my daily AI lab'],
+    ['Tools', 'Python, NumPy, FastAPI, Next.js, TypeScript, three.js, Postgres'],
+    ['Reads', '94 in 100 handwritten numbers it has never seen'],
+  ]}
+  next={{ href: '/greek-or-english.html', name: 'Greek or English?' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://purza-machine.vercel.app">
+      Open the live app
+    </a>
+    <a class="btn alt" href="https://github.com/Danyal-Shah-tech/purza">
+      Read the code
+    </a>
+  </div>
+  <Image
+    slot="wide"
+    class="wide"
+    src={home}
+    alt="Purza’s yellow toy machine with an orange cartridge plugged in, showing a photo of a flower sorted into five colours"
+    widths={[600, 1000, 1600]}
+    sizes="(width < 1180px) 100vw, 1144px"
+  />
+  <h2>Why a toy</h2>
+  <p>
+    I write small algorithms for my <a href="https://github.com/Danyal-Shah-tech/daily-ai-lab">daily AI lab</a> to understand them properly.
+    They are tested, but a folder of Python is something people scroll past. So I gave nine of them a machine anyone can use without reading
+    a line of code. The lines are still there for those who want them: each cartridge shows the part that did the work.
+  </p>
+  <dl class="rules">
+    {cartridges.map(([name, method]) => (
+      <>
+        <dt>{name}</dt>
+        <dd>{method}</dd>
+      </>
+    ))}
+  </dl>
+  <h2>Learning to read a finger</h2>
+  <p>
+    The number reader first learned from scans of ink on paper. A number drawn with a finger on glass looks different, and it showed. I
+    wrote a script that draws shaky numbers, 600 of them, and the model got 72 in 100 right.
+  </p>
+  <figure class="bars">
+    <figcaption>Drawn numbers it read correctly</figcaption>
+    {steps.map(({ group, share }) => (
+      <p>
+        <span>{group}</span>
+        <i style={`--share:${share}%`} />
+        <b>{share}%</b>
+      </p>
+    ))}
+  </figure>
+  <p>
+    Two things closed the gap. The first was a second set of handwriting from other people, thickened so both sets have the same amount of
+    ink. The second was letting neighbouring squares vote together. A softmax model only adds things up, so on its own it can’t notice that
+    two squares are inked at once, which is what a corner or a crossing looks like.
+  </p>
+  <p>
+    The script is my own idea of how people draw, so I don’t rest the claim on it. On 2,397 real handwritten numbers kept out of training,
+    it gets 94 in 100 right.
+  </p>
+  <h2>3D without the weight</h2>
+  <p>
+    The machine is a real 3D model, but visitors never download a 3D engine. A script builds it once in three.js and saves each part as a
+    transparent picture. The page puts the parts back together, and the same script tells it where every button and the screen landed. The
+    handle turns through 16 pictures.
+  </p>
+  <h2>Saying where it goes wrong</h2>
+  <p>
+    Every cartridge says what it can’t do. The road finder measures in straight lines, so it goes over mountains. The number reader will
+    call a drawing of a cat a digit. The repeat finder compares letters and not meaning, so “Lahore” and “LHR” are strangers to it.
+  </p>
+  <h2>Your things</h2>
+  <p>
+    A photo never leaves your device. The browser shrinks it to 1,000 squares of colour and sends only those. A share link keeps what you
+    gave the machine after the <code>#</code>, a part browsers don’t send to servers. An account is only for keeping answers.
+  </p>
+</Case>
