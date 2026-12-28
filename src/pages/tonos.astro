@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import home from '../assets/projects/tonos-home.webp';
+import Case from '../layouts/Case.astro';
+
+const ways = [
+  ['thelo', 'By sound. th sounds like θ, and o sounds like ω.'],
+  ['8elw', 'By look. 8 looks like θ, and w looks like ω.'],
+  ['uelv', 'By keys. On a Greek keyboard θ is on the U key and ω is on the V.'],
+];
+const wrong = [
+  { group: 'Tonos', count: 14 },
+  { group: 'GPT-4', count: 18 },
+  { group: 'All Greek to Me', count: 25 },
+];
+---
+
+<Case
+  title="Tonos, how it reads | Danyal Shah"
+  description="Tonos turns Greek typed in English letters into proper Greek. How the language engine works, how it learned people’s typing habits without any answers, and how I tested it."
+  heading="Tonos"
+  lead="Many Greeks text in English letters because it’s quicker. Tonos turns that back into proper Greek, with the right spelling and every accent. Tonos is the Greek word for an accent. It also means tuna, so the accents are fish."
+  facts={[
+    ['What', 'A live web app, 2026'],
+    ['Inside', 'A language engine I wrote from scratch, no neural network'],
+    ['Tools', 'Python, NumPy, FastAPI, Next.js, TypeScript, Postgres, three.js'],
+    ['Tested on', '226 real messages it had never seen'],
+  ]}
+  next={{ href: '/mohar.html', name: 'Mohar' }}
+>
+  <div slot="acts" class="acts">
+    <a class="btn" href="https://tonos-greek.vercel.app">
+      Open the live app
+    </a>
+    <a class="btn alt" href="https://github.com/Danyal-Shah-tech/greeklish-english-classifier">
+      Read the code
+    </a>
+  </div>
+  <Image
+    slot="wide"
+    class="wide"
+    src={home}
+    alt="Tonos: a message in English letters on a sheet of paper, and an open tin with the same message in Greek, a small fish sitting on each accented letter"
+    widths={[600, 1000, 1600]}
+    sizes="(width < 1180px) 100vw, 1144px"
+  />
+  <h2>One word, three spellings</h2>
+  <p>
+    There is no agreed way to write Greek with English letters. I know the problem from Roman Urdu, where everyone also spells as they like.
+    “I want” is <span lang="el">θέλω</span>, and people type it like this:
+  </p>
+  <dl class="rules">
+    {ways.map(([typed, why]) => (
+      <>
+        <dt>{typed}</dt>
+        <dd>{why}</dd>
+      </>
+    ))}
+  </dl>
+  <p>Going back is harder. Greek has five ways to write the sound “i”, accents that nobody types, and English words mixed in.</p>
+  <h2>Finding the word</h2>
+  <p>
+    Letters that people mix up count as one sound. <code>skhnh</code>, <code>skini</code> and the real word <span lang="el">σκηνή</span> all
+    become the same short key, so finding the candidates among 318,000 words is a single lookup. Then the engine asks two questions about
+    each one: do people type this word like that, and does it fit the words next to it? It searches every combination in the sentence and
+    keeps the best one.
+  </p>
+  <h2>Learning habits without answers</h2>
+  <p>
+    Nobody had written out the right Greek for the forum posts I collected for my first{' '}
+    <a href="/greek-or-english.html">Greek or English</a> model. The engine learned from them anyway. It read all 504 with a rough guess of
+    how people type, counted which letters they had used for which sounds, and read them again with those counts. After four rounds it
+    settled: 292 people typed by look, 209 by sound and 3 by keys. Now it can tell which kind you are from one message.
+  </p>
+  <h2>Testing it against people</h2>
+  <p>
+    Researchers in Athens <a href="https://aclanthology.org/2024.lrec-main.1330/">published a test</a> in 2024: real messages, each written
+    out in Greek by several people. A missing accent or capital counts as a mistake.
+  </p>
+  <figure class="bars">
+    <figcaption>Words wrong out of 100, comments on a sports site</figcaption>
+    {wrong.map(({ group, count }) => (
+      <p>
+        <span>{group}</span>
+        <i style={`--share:${count * 3.4}%`} />
+        <b>{count}</b>
+      </p>
+    ))}
+  </figure>
+  <p>
+    On the second set, messages to a TV show’s chatbot, it is 16 against 23 and 30. The other numbers are from the paper, so that is the
+    GPT-4 of 2024, and newer models may do better. None of these messages were used to build or tune the engine. The people who wrote the
+    answers also disagree with each other, on 13 to 16 words in 100 for the sports comments.
+  </p>
+  <h2>Saying when it isn’t sure</h2>
+  <p>
+    The search also gives a chance for every word. When that is low, or no dictionary has the word, the fish turns red. On the test messages
+    it marks one word in ten, and that catches two thirds of its mistakes. You can tap any word to change it, and tell Tonos to always write
+    a name your way.
+  </p>
+  <h2>A rule I had missed</h2>
+  <p>
+    Names are never all in a list, so the engine spells new ones letter by letter. At first it put accents in places no Greek would, such as
+    <span lang="el">Βασιλάκοπουλος</span>. A Greek accent can only fall on one of the last three syllables. Once the engine knew that rule,
+    it wrote <span lang="el">Βασιλακόπουλος</span>.
+  </p>
+  <h2>Your messages</h2>
+  <p>
+    A message is worked out in memory and not stored. An account is optional, and only for keeping messages and your own words. Share links
+    carry the message after the <code>#</code>, a part browsers don’t send to servers.
+  </p>
+</Case>

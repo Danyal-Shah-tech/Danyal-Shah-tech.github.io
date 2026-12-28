@@ -52,7 +52,15 @@ h2 + .plug {
   position: relative;
   min-height: 456px;
   overflow: hidden;
+}
+.mohar {
   background: #f4d2da;
+}
+.purza {
+  background: #79c4f0;
+}
+.tonos {
+  background: #dfe8f8;
 }
 .big .pic img {
   position: absolute;
@@ -63,7 +71,6 @@ h2 + .plug {
 }
 .flip .pic {
   order: 1;
-  background: #79c4f0;
 }
 .pair {
   display: grid;

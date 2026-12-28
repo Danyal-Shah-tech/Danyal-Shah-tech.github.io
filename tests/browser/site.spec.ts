@@ -1,7 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const PAGES = ['/', '/mohar.html', '/purza.html', '/data-loss.html', '/study-sphere.html', '/greek-or-english.html', '/404.html'];
+const PAGES = [
+  '/',
+  '/mohar.html',
+  '/purza.html',
+  '/tonos.html',
+  '/data-loss.html',
+  '/study-sphere.html',
+  '/greek-or-english.html',
+  '/404.html',
+];
 
 /** Where a word is now, and whether it can be seen. */
 const words = (page: Page) =>
@@ -36,7 +45,7 @@ for (const path of PAGES) {
 
 test('every link inside the site leads somewhere', async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const path of PAGES.slice(0, 6)) {
+  for (const path of PAGES.slice(0, -1)) {
     await page.goto(path);
     const here = await page.locator('a[href]').evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href));
     for (const href of here.filter((h) => h.startsWith('http://127.0.0.1'))) seen.add(href);

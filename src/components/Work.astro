@@ -5,6 +5,7 @@ import mohar from '../assets/projects/mohar-card.webp';
 import purza from '../assets/projects/purza-card.webp';
 import quiz from '../assets/projects/quiz.webp';
 import summary from '../assets/projects/summary-setup.webp';
+import tonos from '../assets/projects/tonos-card.webp';
 import upload from '../assets/projects/upload.webp';
 import { me, smaller } from '../data/site';
 import GreekDemo from './GreekDemo.astro';
@@ -42,6 +43,33 @@ import GreekDemo from './GreekDemo.astro';
 
   <div class="plug">
     <article class="plate big">
+      <a class="pic tonos" href="https://tonos-greek.vercel.app" tabindex="-1" aria-hidden="true">
+        <Image src={tonos} alt="" widths={[420, 600, 1200]} sizes="(width < 860px) 100vw, 600px" loading="lazy" />
+      </a>
+      <div class="txt">
+        <h3>Tonos</h3>
+        <p>
+          Many Greeks text in English letters. Type a message that way and Tonos gives it back in proper Greek, with a small fish for every
+          accent.
+        </p>
+        <p>
+          <b>A quarter fewer mistakes than GPT-4 made in the same published test.</b> The language engine is mine, from scratch.
+        </p>
+        <p class="stack">Python, NumPy, FastAPI, Next.js, TypeScript, Postgres</p>
+        <div class="acts">
+          <a class="btn small" href="https://tonos-greek.vercel.app">
+            Open the live app
+          </a>
+          <a class="btn small alt" href="/tonos.html">
+            How it reads
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="plug">
+    <article class="plate big flip">
       <a class="pic mohar" href="https://mohar-cards.vercel.app" tabindex="-1" aria-hidden="true">
         <Image src={mohar} alt="" widths={[420, 600, 785]} sizes="(width < 760px) 100vw, 600px" loading="lazy" />
       </a>
@@ -113,8 +141,8 @@ import GreekDemo from './GreekDemo.astro';
       <GreekDemo>
         <h3>Greek or English?</h3>
         <p>
-          Greeks often text in English letters. I trained a small model to tell the two apart, and it runs right here in your browser. It
-          gets 97% of sentences it has never seen right. <a href="/greek-or-english.html">How it works</a>
+          This is where Tonos began: a small model that tells Greek in English letters from real English, running right here in your
+          browser. It gets 97% of sentences it has never seen right. <a href="/greek-or-english.html">How it works</a>
         </p>
       </GreekDemo>
     </article>
